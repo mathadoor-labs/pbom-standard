@@ -1,0 +1,24 @@
+name: PBOM v1.0 Schema & Example Verification
+on: [push, pull_request]
+jobs:
+  verify-pbom-standard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate example PBOM manifests and checksums
+        run: |
+          pip install --quiet jsonschema
+          python3 - << 'PY'
+          import json, pathlib, jsonschema
+          schema = json.loads(pathlib.Path("pbom_schema_v1.json").read_text())
+          ex = sorted(pathlib.Path("examples").glob("pbom_*.json"))
+          assert len(ex) >= 3
+          for p in ex:
+              doc = json.loads(p.read_text())
+              jsonschema.validate(doc, schema)
+              print("PASS:", p.name)
+          PY
+          sha256sum -c SHA256SUMS.txt

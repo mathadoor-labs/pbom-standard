@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mathadoor-labs.github.io/schemas/pbom-v1.0.0.schema.json",
+  "title": "Proof Bill of Materials (PBOM) v1.0.0",
+  "description": "A purely descriptive, machine-verifiable provenance, licensing, dependency-cone, and kernel-attestation manifest for formal mathematical proofs (aligned with SPDX, CycloneDX, CITATION.cff, CRediT, and AGMAI Pathway 2B). PBOM records verifiable technical facts and never assigns subjective credit scores.",
+  "type": "object",
+  "required": [
+    "pbom_spec_version",
+    "generated_utc",
+    "artifact",
+    "toolchain",
+    "licensing",
+    "dependencies",
+    "verification",
+    "contributors"
+  ],
+  "properties": {
+    "pbom_spec_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "generated_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "artifact": {
+      "type": "object",
+      "required": ["name", "version", "root_modules", "source_file_count", "nonempty_loc", "tree_sha256"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "description": { "type": "string" },
+        "doi": { "type": ["string", "null"] },
+        "repository_url": { "type": ["string", "null"] },
+        "root_modules": { "type": "array", "items": { "type": "string" } },
+        "certified_declarations": { "type": "array", "items": { "type": "string" } },
+        "source_file_count": { "type": "integer", "minimum": 0 },
+        "nonempty_loc": { "type": "integer", "minimum": 0 },
+        "max_dag_depth": { "type": "integer", "minimum": 0 },
+        "tree_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "toolchain": {
+      "type": "object",
+      "required": ["prover", "version"],
+      "properties": {
+        "prover": { "type": "string", "enum": ["lean4", "coq", "rocq", "isabelle", "agda", "hol-light", "metamath"] },
+        "version": { "type": "string" },
+        "compiler_flags": { "type": "array", "items": { "type": "string" } },
+        "os_arch": { "type": "string" }
+      }
+    },
+    "licensing": {
+      "type": "object",
+      "description": "Explicit layer-separated licensing using SPDX identifiers; unlicensed upstream files MUST be declared NOASSERTION rather than silently relicensed.",
+      "required": ["layers"],
+      "properties": {
+        "layers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["scope", "spdx_id", "copyright_holders"],
+            "properties": {
+              "scope": { "type": "string" },
+              "spdx_id": { "type": "string" },
+              "copyright_holders": { "type": "array", "items": { "type": "string" } },
+              "notice_file": { "type": ["string", "null"] },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "source_url", "pinned_rev", "spdx_id"],
+        "properties": {
+          "name": { "type": "string" },
+          "source_url": { "type": "string" },
+          "pinned_rev": { "type": "string" },
+          "spdx_id": { "type": "string" },
+          "inherited": { "type": "boolean" }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["kernel_checkers", "static_anticheat", "semantic_non_vacuity"],
+      "properties": {
+        "kernel_checkers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["checker_name", "checker_version", "status", "axioms_observed"],
+            "properties": {
+              "checker_name": { "type": "string" },
+              "checker_version": { "type": "string" },
+              "status": { "type": "string", "enum": ["PASS", "FAIL", "NOT_RUN"] },
+              "axioms_observed": { "type": "array", "items": { "type": "string" } },
+              "standard_axioms_only": { "type": "boolean" },
+              "elapsed_seconds": { "type": ["number", "null"] }
+            }
+          }
+        },
+        "static_anticheat": {
+          "type": "object",
+          "required": ["sorry", "admit", "custom_axiom", "native_decide", "unsafe", "clean"],
+          "properties": {
+            "sorry": { "type": "integer", "minimum": 0 },
+            "admit": { "type": "integer", "minimum": 0 },
+            "custom_axiom": { "type": "integer", "minimum": 0 },
+            "native_decide": { "type": "integer", "minimum": 0 },
+            "unsafe": { "type": "integer", "minimum": 0 },
+            "implemented_by": { "type": "integer", "minimum": 0 },
+            "extern": { "type": "integer", "minimum": 0 },
+            "clean": { "type": "boolean" }
+          }
+        },
+        "semantic_non_vacuity": {
+          "type": "object",
+          "required": ["vacuous_prop_true", "vacuous_prop_false", "statement_audit_status"],
+          "properties": {
+            "vacuous_prop_true": { "type": "integer", "minimum": 0 },
+            "vacuous_prop_false": { "type": "integer", "minimum": 0 },
+            "statement_audit_status": { "type": "string", "enum": ["CLEAN", "REQUIRES_MANUAL_REVIEW", "FLAGGED"] }
+          }
+        }
+      }
+    },
+    "contributors": {
+      "type": "object",
+      "description": "Descriptive CRediT / CITATION.cff-aligned human and automated-tool disclosures (no normative credit weights).",
+      "required": ["human_contributors", "automated_tools"],
+      "properties": {
+        "human_contributors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "credit_roles"],
+            "properties": {
+              "name": { "type": "string" },
+              "orcid": { "type": ["string", "null"] },
+              "affiliation": { "type": ["string", "null"] },
+              "credit_roles": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "automated_tools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["tool_name", "role", "deterministic"],
+            "properties": {
+              "tool_name": { "type": "string" },
+              "version_or_model": { "type": ["string", "null"] },
+              "role": { "type": "string" },
+              "deterministic": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

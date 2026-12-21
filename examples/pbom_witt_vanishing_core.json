@@ -1,0 +1,231 @@
+{
+  "pbom_spec_version": "1.0.0",
+  "generated_utc": "2026-12-20T13:20:06Z",
+  "artifact": {
+    "name": "witt_vanishing_core",
+    "version": "1.0.0",
+    "description": "Formal proof package PBOM generated deterministically from witt_vanishing_core.",
+    "doi": null,
+    "repository_url": null,
+    "root_modules": [
+      "New.WittVanishing.Main"
+    ],
+    "certified_declarations": [
+      "WittVanishing.Atlas.exists_vanishingChain",
+      "WittVanishing.Atlas.affineAbsLogHeight_lt"
+    ],
+    "source_file_count": 580,
+    "nonempty_loc": 108183,
+    "max_dag_depth": 33,
+    "tree_sha256": "3efecce361318f7bd10a0ddbea1592325a6d7d9b5f6221dd20c8849878c09573"
+  },
+  "toolchain": {
+    "prover": "lean4",
+    "version": "leanprover/lean4:v4.36.0",
+    "compiler_flags": [
+      "autoImplicit=false"
+    ],
+    "os_arch": "linux-x86_64"
+  },
+  "licensing": {
+    "layers": [
+      {
+        "scope": "Upstream Lean proof files (src/**/*.lean)",
+        "spdx_id": "Apache-2.0",
+        "copyright_holders": [
+          "Anthropic, PBC / Levent Alpöge (Apache-2.0)"
+        ],
+        "notice_file": "UPSTREAM_NOTICE",
+        "notes": "Upstream Apache/MIT terms preserved verbatim with NOTICE."
+      },
+      {
+        "scope": "PBOM manifest & verification wrappers (AuditCheck.lean, verify_all.sh, pbom.json)",
+        "spdx_id": "Apache-2.0",
+        "copyright_holders": [
+          "Kasım Emre Aksoy"
+        ],
+        "notice_file": null,
+        "notes": "Original extraction and verification tooling."
+      }
+    ]
+  },
+  "dependencies": [
+    {
+      "name": "mathlib",
+      "source_url": "https://github.com/leanprover-community/mathlib4",
+      "pinned_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "spdx_id": "Apache-2.0",
+      "inherited": false
+    },
+    {
+      "name": "plausible",
+      "source_url": "https://github.com/leanprover-community/plausible",
+      "pinned_rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "spdx_id": "Apache-2.0",
+      "inherited": true
+    },
+    {
+      "name": "LeanSearchClient",
+      "source_url": "https://github.com/leanprover-community/LeanSearchClient",
+      "pinned_rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "spdx_id": "Apache-2.0",
+      "inherited": true
+    },
+    {
+      "name": "importGraph",
+      "source_url": "https://github.com/leanprover-community/import-graph",
+      "pinned_rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "spdx_id": "Apache-2.0",
+      "inherited": true
+    },
+    {
+      "name": "proofwidgets",
+      "source_url": "https://github.com/leanprover-community/ProofWidgets4",
+      "pinned_rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+      "spdx_id": "Apache-2.0",
+      "inherited": true
+    },
+    {
+      "name": "aesop",
+      "source_url": "https://github.com/leanprover-community/aesop",
+      "pinned_rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "spdx_id": "Apache-2.0",
+      "inherited": true
+    },
+    {
+      "name": "Qq",
+      "source_url": "https://github.com/leanprover-community/quote4",
+      "pinned_rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "spdx_id": "Apache-2.0",
+      "inherited": true
+    },
+    {
+      "name": "batteries",
+      "source_url": "https://github.com/leanprover-community/batteries",
+      "pinned_rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "spdx_id": "Apache-2.0",
+      "inherited": true
+    },
+    {
+      "name": "Cli",
+      "source_url": "https://github.com/leanprover/lean4-cli",
+      "pinned_rev": "50810f72af7618bee62fe9800dc26e806c188703",
+      "spdx_id": "MIT",
+      "inherited": true
+    }
+  ],
+  "verification": {
+    "kernel_checkers": [
+      {
+        "checker_name": "lean4",
+        "checker_version": "v4.36.0",
+        "status": "PASS",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "standard_axioms_only": true,
+        "elapsed_seconds": 2.44
+      },
+      {
+        "checker_name": "leanchecker_default",
+        "checker_version": "v4.36.0",
+        "status": "PASS",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "standard_axioms_only": true,
+        "elapsed_seconds": 199.23
+      },
+      {
+        "checker_name": "leanchecker_paranoid",
+        "checker_version": "v4.36.0",
+        "status": "PASS",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "standard_axioms_only": true,
+        "elapsed_seconds": 210.93
+      },
+      {
+        "checker_name": "nanoda_bin_rust",
+        "checker_version": "v4.36.0",
+        "status": "PASS",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "standard_axioms_only": true,
+        "elapsed_seconds": 111.58
+      },
+      {
+        "checker_name": "con_leche_verified",
+        "checker_version": "v4.36.0",
+        "status": "PASS",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "standard_axioms_only": true,
+        "elapsed_seconds": 43.61
+      },
+      {
+        "checker_name": "con_ron_verified",
+        "checker_version": "v4.36.0",
+        "status": "PASS",
+        "axioms_observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "standard_axioms_only": true,
+        "elapsed_seconds": 86.1
+      }
+    ],
+    "static_anticheat": {
+      "sorry": 0,
+      "admit": 0,
+      "custom_axiom": 0,
+      "native_decide": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "extern": 0,
+      "clean": true
+    },
+    "semantic_non_vacuity": {
+      "vacuous_prop_true": 0,
+      "vacuous_prop_false": 0,
+      "statement_audit_status": "CLEAN"
+    }
+  },
+  "contributors": {
+    "human_contributors": [
+      {
+        "name": "Kasım Emre Aksoy",
+        "orcid": "0009-0009-9200-5274",
+        "affiliation": "Independent Researcher, Istanbul, Türkiye",
+        "credit_roles": [
+          "Data curation",
+          "Software",
+          "Validation",
+          "Writing - original draft"
+        ]
+      }
+    ],
+    "automated_tools": [
+      {
+        "tool_name": "pbom_gen.py",
+        "version_or_model": "1.0.0",
+        "role": "Deterministic DAG hashing, SPDX layer inspection, and static anti-cheat/vacuity auditing",
+        "deterministic": true
+      }
+    ]
+  }
+}

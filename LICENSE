@@ -1,0 +1,29 @@
+# Multi-Tier Licensing Summary (Version 1.0)
+
+This archival release cleanly separates licensing across exposition prose, original verification tooling, and unmodified upstream Apache-2.0 Lean 4 proof cones:
+
+## Tier 1 — Original Exposition & Documentation: CC-BY-4.0
+Copyright (c) 2026 Kasım Emre Aksoy (ORCID: 0009-0009-9200-5274)
+
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/legalcode):
+- `abc_further_cones_note.pdf`
+- `abc_further_cones_note.tex`
+- `README.md`
+
+## Tier 2 — Original Verification Tooling, Manifests & Certificates: Apache-2.0
+Copyright (c) 2026 Kasım Emre Aksoy
+
+Licensed under the Apache License, Version 2.0 (see `LICENSE-CODE-APACHE-2.0`):
+- `verify_all.sh`
+- `VERIFICATION_CERTIFICATE.json`
+- `VERIFICATION_CERTIFICATE_MULTI.json`
+- `pbom.json`
+- `pbom_badge_witt_vanishing_core.svg`
+- `SHA256SUMS.txt`
+
+## Tier 3 — Unmodified Upstream Lean 4 Proof Cones (`extracted_cones/`): Apache-2.0
+All extracted Lean 4 source trees inside `extracted_cones/` are unmodified transitive-import cones from:
+1. `lsernau/abc-lean` (Apache-2.0, Copyright 2026 Anthropic, PBC; adapted Mathlib4 declarations credited in `UPSTREAM_ATTRIBUTION.md`): `witt_vanishing_atlas`, `witt_vanishing_core`.
+2. `AndrewVSutherland/alpoge-anon-claude` (Apache-2.0, Copyright 2026 Levent Alpöge and Copyright 2026 Andrew V. Sutherland): `morton_silverman_preperiodic`, `erdos_ulam_rational_distance`, `buchi_multiplication_definable`.
+
+Verbatim upstream `LICENSE`, `NOTICE`, and `ATTRIBUTION.md` files are preserved both at the root (`LICENSE-CODE-APACHE-2.0`, `NOTICE`, `UPSTREAM_ATTRIBUTION.md`) and inside each extracted cone directory.
