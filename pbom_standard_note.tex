@@ -1,19 +1,27 @@
 \documentclass[11pt,a4paper]{amsart}
 
-\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=2.1cm]{geometry}
+\usepackage[margin=2.05cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{tabularx}
+\usepackage{array}
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{listings}
-\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\PassOptionsToPackage{hyphens,obeyspaces,spaces}{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,%
+  pdfauthor={Kasim Emre Aksoy},%
+  pdftitle={Proof Bill of Materials (PBOM v1.1): Provenance, Licensing, and Multi-Checker Attestation for Formal Mathematical Artifacts}]{hyperref}
+\usepackage{orcidlink}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-\do\:}
 
-\emergencystretch=2.5em
+\newcommand{\code}[1]{\ifmmode\text{\upshape\mdseries\small\texttt{\nolinkurl{#1}}}\else{\upshape\mdseries\small\texttt{\nolinkurl{#1}}}\fi}
+\newcommand{\cmd}[1]{\ifmmode\text{\upshape\mdseries\small\texttt{#1}}\else{\upshape\mdseries\small\texttt{#1}}\fi}
+
+\emergencystretch=3.5em
+\sloppy
 
 \lstset{
   basicstyle=\ttfamily\scriptsize,
@@ -28,214 +36,380 @@
 \newtheorem{proposition}[definition]{Proposition}
 \newtheorem{remark}[definition]{Remark}
 
-\title[PBOM v1.0: Proof Bill of Materials for Formal Proofs]{Proof Bill of Materials (PBOM v1.0):\\
-A Descriptive, Machine-Verifiable Provenance, Licensing, and Kernel-Attestation Standard for Formal Mathematical Artifacts}
+\title[PBOM v1.1: Proof Bill of Materials for Formal Proofs]{Proof Bill of Materials (PBOM v1.1):\\
+A Machine-Verifiable Provenance, Licensing, and Multi-Checker Attestation Profile for Formal Mathematical Artifacts}
 
-\author{Kas\i m Emre Aksoy}
+\author[K. E. Aksoy]{Kas\i m Emre Aksoy\,\orcidlink{0009-0009-9200-5274}}
 \address{Independent Researcher, Istanbul, T\"urkiye}
 \email{kasimemreaksoy@proton.me}
-\date{December 23, 2026}
+\date{December 23, 2026 \,(Version 1.1.0)}
 
 \begin{document}
 
 \begin{abstract}
-Large-scale formalizations in Lean~4 now span $10^5$--$10^7$ lines of code across community rewrites, automated extraction cones, and multi-checker replay pipelines. This scale introduces three verifiable supply-chain risks: (i)~licensing conflation between original proof files, community edits, and unlicensed upstream sources; (ii)~opaque transitive dependency cones hiding unverified axioms, \texttt{native\_decide} calls, or degenerate target definitions; and (iii)~inconsistent reporting of human contributor roles alongside deterministic and stochastic software tools. Adapting the Software Bill of Materials paradigm (\texttt{SPDX}, \texttt{CycloneDX}) together with supply-chain attestation (\texttt{SLSA}, \texttt{in-toto}), \texttt{CITATION.cff}, and \texttt{CRediT}, we specify \textbf{PBOM~v1.0}, a purely descriptive JSON Schema (Draft~2020-12) and zero-dependency Python reference generator (\texttt{pbom\_gen.py}, \texttt{Apache-2.0}). We formalize the canonical digest, comment-stripped static anti-cheat scanner, and semantic non-vacuity checks, state an explicit threat model identifying what static manifests do and do not guarantee, and validate the specification empirically across (a)~three external Lean~4 proof cones ($47$ to $4{,}889$ files across toolchains \texttt{v4.33.1}, \texttt{v4.34.1}, and \texttt{v4.36.0}, including live GitHub Actions CI validation), and (b)~a $15$-certificate Lean~\texttt{v4.35.0} automated sealing suite separating \texttt{Apache-2.0} research certificates from \texttt{LicenseRef-Proprietary-Private-IP} artifacts.
+Large-scale formalizations in Lean~4 now span $10^5$--$10^7$ lines of code across community rewrites, automated dependency-cone extractions, and external kernel replay pipelines. Inspecting December~2026 archives reveals four recurring supply-chain risks:
+(i)~accidental relicensing when downstream scripts bundle unlicensed or differently licensed upstream proof files;
+(ii)~opaque transitive dependency cones hiding non-standard axioms or trusted-computing-base (TCB) bypasses (\cmd{native\_decide}, \cmd{debug.skipKernelTC}, \cmd{@[csimp]}, \cmd{partial}, \cmd{unsafeCast}, \cmd{addDeclWithoutChecking});
+(iii)~semantic vacuity in target statements or unsatisfiable custom hypotheses; and
+(iv)~inconsistent reporting of human contributor roles alongside deterministic and stochastic software tools.
+Adapting software supply-chain standards (\cmd{SPDX~3.0} / \cmd{ISO/IEC~5962:2026}, \cmd{CycloneDX~1.7}, \cmd{SLSA~v1.2}, \cmd{in-toto~v1}, and \cmd{SWHID} / \cmd{ISO/IEC~18670:2025}) together with \cmd{CITATION.cff} and \cmd{CRediT}, we specify \textbf{PBOM~v1.1.0} (\emph{Proof Bill of Materials for Formal Artifacts}, distinct from DevSecOps Pipeline BOMs): a JSON Schema (Draft~2020-12, backwards-compatible with v1.0.0) and zero-dependency Python~3 reference CLI (\code{pbom_gen.py}, \cmd{Apache-2.0}) targeting Lean~4 repositories natively and emitting optional \cmd{in-toto~v1} \code{predicateType} and hash-only closed-IP redaction profiles.
+We formalize a cross-OS canonical tree digest (UTF-8~NFC paths, raw UTF-8 byte order, symlink exclusion, LF normalization, verified bit-identical across Linux/macOS/Windows encodings), implement a lexer-aware comment stripper covering $12$ Lean~4 bypass vectors, state a rigorous threat model distinguishing syntactic screening from semantic soundness, and validate PBOM~v1.1.0 empirically across (a)~$14/14$ adversarial, cross-OS, and zero-false-positive unit tests ($100\%$ detection, $0\%$ false positives), and (b)~four public Lean~4 cones scaling linearly from $47$ files ($38.7$\,ms, $17.9$\,MiB~RSS) to $4{,}889$ files / $612{,}423$~LOC ($4.72$\,s, $28.4$\,MiB~RSS) across Lean~\cmd{v4.33.1}, \cmd{v4.34.1}, and \cmd{v4.36.0}.
 \end{abstract}
 
 \maketitle
 
-\noindent\textbf{Keywords:} Formal verification, Lean~4, software bill of materials, SPDX, provenance, reproducible mathematics, multi-checker attestation, supply-chain security.
+\noindent\textbf{Keywords:} Formal verification, Lean~4, software bill of materials, SPDX~3.0, SWHID, in-toto, provenance, reproducible mathematics, multi-checker attestation, supply-chain security.
 
-\noindent\textbf{Artifact availability:} Reference schema (\texttt{pbom\_schema\_v1.json}), zero-dependency CLI (\texttt{pbom\_gen.py}), CI workflow, and sample manifests are archived on Zenodo (\href{https://doi.org/10.5281/zenodo.25561539}{\texttt{10.5281/zenodo.25561539}}) and mirrored at \url{https://github.com/mathadoor-labs/pbom-standard}.\footnote{Tooling note: deterministic Python scripts computed all hashes, counts, and compiler logs; AI-assisted drafting was used under direct human supervision. The author (ORCID \texttt{0009-0009-9200-5274}) assumes sole responsibility for the specification and text.}
+\noindent\textbf{Artifact availability:} Reference schema (\code{pbom_schema_v1_1.json}), zero-dependency CLI (\code{pbom_gen.py}), adversarial benchmark suite (\code{test_pbom_adversarial.py}), CI workflow, and example manifests are archived on Zenodo under Concept DOI \href{https://doi.org/10.5281/zenodo.25561538}{\cmd{doi:10.5281/zenodo.25561538}} (Version~1.1.0 DOI: \href{https://doi.org/10.5281/zenodo.25589155}{\cmd{doi:10.5281/zenodo.25589155}}, superseding v1.0 at \href{https://doi.org/10.5281/zenodo.25561539}{\cmd{doi:10.5281/zenodo.25561539}}) and mirrored at \url{https://github.com/mathadoor-labs/pbom-standard}.\footnote{Disclosure of tooling and scope: deterministic Python scripts (\code{pbom_gen.py}, \code{test_pbom_adversarial.py}, \code{jsonschema}) computed every digest, adversarial test outcome, and wall-clock/RSS benchmark reported in this specification; AI-assisted drafting was used under direct human supervision for prose editing and \LaTeX{} formatting. The author assumes sole responsibility for the specification, reference implementation, and text.}
 
-\section{Introduction and Supply-Chain Problem Statement}
-Over the past two years, interactive theorem proving---most visibly Lean~4~\cite{lean4,mathlib}---has crossed from individual libraries into multi-million-line collaborative and AI-assisted archives. Public releases of generalized number-theoretic formalizations, standalone minimal-cone extractions, and independent kernel re-checkers (such as \texttt{nanoda}~\cite{nanoda}, \texttt{lean4lean}~\cite{lean4lean}, \texttt{con-leche}, and \texttt{leanchecker}) turn every published formal theorem into a complex software supply chain.
+\section{Introduction, Scope, and Supply-Chain Problem Statement}
+\label{sec:intro}
 
-Inspecting real December~2026 Lean~4 repositories reveals four concrete engineering failures that existing mathematical papers do not capture cleanly:
+Interactive theorem proving---most visibly Lean~4~\cite{lean4,mathlib}---has crossed from human-authored libraries into multi-million-line collaborative and AI-assisted formalizations. Public releases of major number-theoretic archives~\cite{sutherland2026hub,aksoy2026corgk,aksoy2026abc}, independent external proof checkers (\code{lean4lean}~\cite{lean4lean}, \code{nanoda_lib}~\cite{nanoda}, \code{con-leche} and \code{con-ron}~\cite{conron}), and automated verification harnesses~\cite{qedleaf2026,trustprofile2026} turn every published formal theorem into a complex software supply chain.
+
+\subsection*{Terminology Disambiguation and BCP~14 Conventions}
+In DevSecOps and manufacturing, the acronym ``PBOM'' can refer to a \emph{Pipeline Bill of Materials} or \emph{Production BOM}. Throughout this specification, \textbf{PBOM} refers specifically to a \emph{Proof Bill of Materials for Formal Mathematical Artifacts} (abbreviated \code{ProofBOM} where disambiguation from DevSecOps pipelines is required).
+To eliminate normative ambiguity, we separate two orthogonal axes:
+(a)~PBOM is \emph{strictly descriptive and non-normative regarding authorship credit}---it records only falsifiable technical facts and never assigns subjective percentage credit weights;
+(b)~for serialization and licensing conformance, the keywords \textbf{MUST}, \textbf{MUST NOT}, \textbf{SHOULD}, and \textbf{MAY} in Section~\ref{sec:spec} are interpreted as described in BCP~14 (\code{RFC~2119} / \code{RFC~8174})~\cite{rfc2119}.
+
+\subsection*{Four Recurring Supply-Chain Failures in Large Lean~4 Archives}
+Auditing December~2026 Lean~4 repositories surfaces four concrete failure modes not captured by conventional mathematical preprints:
 \begin{enumerate}
-  \item \textbf{Accidental relicensing:} Upstream proof archives may declare \texttt{Apache-2.0}, \texttt{MIT}, or \emph{no license at all} (defaulting to all-rights-reserved). When downstream authors bundle extracted cones alongside their own \texttt{Apache-2.0} scripts under a single top-level license file, third-party copyrights can be inadvertently misrepresented.
-  \item \textbf{Opaque axiom and trusted-code surfaces:} Even without \texttt{sorry}, a proof script can weaken trust via \texttt{native\_decide} (importing the compiler runtime into the trusted computing base), \texttt{implemented\_by}, \texttt{extern}, \texttt{unsafe}, or custom \texttt{axiom} declarations hidden inside deep transitive imports.
-  \item \textbf{Semantic vacuity:} A kernel-verified theorem can be syntactically clean yet mathematically vacuous if a helper predicate degenerates to \texttt{Prop := True} or an impossible hypothesis (\texttt{Prop := False}).
-  \item \textbf{Non-standard tool disclosure:} Formal artifacts combine deterministic compilers and extractors with non-deterministic search or LLM drafting tools. Debates over subjective percentage ``credit weights'' stall adoption, whereas verifiable provenance facts remain uncontroversial.
+  \item \textbf{Accidental relicensing:} Upstream proof archives may declare \cmd{Apache-2.0}, \cmd{MIT}, or \emph{no license at all} (defaulting to all-rights-reserved). Bundling extracted cones with downstream \cmd{Apache-2.0} scripts under a single top-level license file silently misrepresents third-party copyrights---an issue we encountered and corrected during v1.0.0$\to$v1.1.0 archival of~\cite{aksoy2026corgk}.
+  \item \textbf{Opaque axiom and TCB expansion:} Even with zero \cmd{sorry}, a Lean~4 file can enlarge or bypass the kernel TCB via \cmd{native\_decide} (introducing \code{Lean.ofReduceBool} / \code{Lean.trustCompiler}), \cmd{set\_option debug.skipKernelTC true}, \cmd{@[csimp]}, \cmd{partial}, \cmd{unsafeCast}, \cmd{addDeclWithoutChecking}, \cmd{@[implemented\_by]}, \cmd{@[extern]}, or custom \cmd{axiom} declarations deep inside transitive imports.
+  \item \textbf{Target vacuity vs.\ helper degeneracy:} As rigorously analyzed by Schiller~\cite{schiller2026}, an internal helper predicate degenerating to \cmd{Prop := True} does \emph{not} by itself vacate an unconditional target theorem whose statement is anchored in Mathlib. Genuine vacuity occurs when a target theorem's own conclusion collapses to \cmd{True} or when custom hypotheses are uninhabited/unsatisfiable (\cmd{False}). Automated scanners can screen syntactic degeneracies, but cannot substitute for human or bridge-theorem statement auditing.
+  \item \textbf{Inconsistent human/tool provenance:} Formal artifacts combine deterministic compilers, DAG slicers, and external checkers with stochastic search or AI drafting assistants. Standardizing objective role separation~\cite{credit,citationcff} avoids contentious authorship-percentage debates while satisfying FAIR4RS~\cite{fair4rs} transparency.
 \end{enumerate}
 
-\noindent\textbf{Design principle (strictly descriptive, non-normative).} PBOM~v1.0 records only \emph{falsifiable technical facts}: canonical file digests, pinned toolchain and manifest commits, scope-separated SPDX identifiers, comment-stripped static counters, observed kernel axioms from independent checkers, and declared human/tool roles. It intentionally avoids assigning subjective authorship scores.
+\subsection*{Revision Summary (v1.0.0 \texorpdfstring{$\to$}{->} v1.1.0)}
+This v1.1.0 revision resolves critical bibliographic, specification, and empirical gaps identified in v1.0.0 (\href{https://doi.org/10.5281/zenodo.25561539}{\cmd{doi:10.5281/zenodo.25561539}}):
+(i)~corrects the misattribution of \code{nanoda_lib}~\cite{nanoda} to its actual author Chris Bailey (\code{ammkrn}) and updates \code{Lean4Lean}~\cite{lean4lean}, \cmd{SPDX~3.0} (\cmd{ISO/IEC~5962:2026})~\cite{spdx}, \cmd{CycloneDX~1.7}~\cite{cyclonedx}, \cmd{SLSA~v1.2}~\cite{slsa}, \cmd{SWHID} (\cmd{ISO/IEC~18670:2025})~\cite{swhid}, and~\cite{aksoy2026corgk};
+(ii)~aligns \code{pbom_gen.py} bit-for-bit with Definition~\ref{def:digest} under cross-OS Unicode~NFC, UTF-8 byte order, symlink exclusion, and LF normalization;
+(iii)~hardens the comment stripper for strings, character literals, and Lean guillemets (\cmd{\guillemotleft...\guillemotright}) and expands static screening from $7$ to $12$ bypass vectors;
+(iv)~replaces the abbreviated v1.0 excerpt with a complete, schema-valid Listing~\ref{lst:pbom} (fixing the \code{custom_axiom} key and including all $8$ required top-level blocks) and removes non-public internal wrapper names;
+(v)~adds $14$ executable adversarial/negative/cross-OS tests (Table~\ref{tab:adv}), real runtime/RSS scaling measurements across $4$ publicly linked external cones (Table~\ref{tab:external}), accurate ``$6$ runs across $3$ checker families'' terminology, a hash-only private-IP redaction profile (\cmd{-{-}redact-private-ip}), and explicit \cmd{in-toto~v1}/\cmd{SWHID}/\cmd{SPDX~3.0} interoperability mappings (Appendix~\ref{app:schema}).
 
-\section{Related Work and Standards Comparison}
-Table~\ref{tab:standards} contrasts PBOM~v1.0 with adjacent software supply-chain, academic metadata, and formal verification standards.
+\section{Related Work and Standards Ecosystem}
+\label{sec:related}
+
+PBOM~v1.1.0 sits at the intersection of three mature ecosystems: formal-verification admission gates, software supply-chain attestation standards, and scholarly metadata/preservation protocols (Table~\ref{tab:standards}).
 
 \begin{table}[h]
 \centering
-\caption{Comparison of PBOM~v1.0 against existing SBOM, provenance, academic metadata, and proof-ecosystem formats.}
+\caption{Comparison of PBOM~v1.1.0 against modern SBOM, supply-chain attestation, academic metadata, and 2026 Lean~4 verification frameworks.}
 \label{tab:standards}
-\scriptsize
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lccccl@{}}
+\scriptsize
+\begin{tabular}{@{}lcccccl@{}}
 \toprule
-\textbf{Standard / Artifact} & \textbf{Layered SPDX} & \textbf{Pinned Deps} & \textbf{Multi-Checker} & \textbf{Anti-Cheat / Vacuity} & \textbf{Primary Gap for Formal Proofs} \\
+\textbf{Standard / Tool} & \textbf{Layered SPDX} & \textbf{Pinned Deps} & \textbf{Multi-Checker} & \textbf{Crypto / Sig.} & \textbf{Lean TCB / Bypass} & \textbf{Positioning Relative to PBOM~v1.1.0} \\
 \midrule
-SPDX 3.0~\cite{spdx} & Yes & Yes & No & No & No Lean axiom, \texttt{sorry}, or kernel-replay semantics. \\
-CycloneDX 1.6~\cite{cyclonedx} & Yes & Yes & No & No & Software vulnerability focus; no formal TCB surface. \\
-SLSA v1.0 / in-toto~\cite{slsa,intoto} & No & Yes & Build only & No & Attests binary builds, not axiom purity or vacuity. \\
-\texttt{CITATION.cff} v1.2~\cite{citationcff} & Single & No & No & No & Human citation metadata only; no file-tree digest. \\
-ANSI/NISO CRediT~\cite{credit} & No & No & No & No & Human roles only; omits deterministic/stochastic tools. \\
-\texttt{lake-manifest.json}~\cite{lean4} & No & Yes & No & No & Tracks Lake packages, not licenses or verification logs. \\
-\textbf{PBOM~v1.0 (this work)} & \textbf{Yes (+\texttt{NOASSERTION})} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Unifies provenance, licensing, and kernel attestation.} \\
+SPDX~3.0 (\cmd{ISO/IEC 5962:2026})~\cite{spdx} & Yes & Yes & No & Partial & No & Modular SBOM/AI/Build profiles; no Lean axiom semantics. \\
+CycloneDX~1.7 (\cmd{ECMA-424})~\cite{cyclonedx} & Yes & Yes & No & Yes (CDXA) & No & Software/CBOM + attestations; no formal-proof cone model. \\
+SLSA~v1.2 + in-toto~v1~\cite{slsa,intoto} & No & Yes & Build+Source & Yes (DSSE) & No & Generic signed provenance envelope; PBOM maps as predicate. \\
+SWHID (\cmd{ISO/IEC 18670:2025})~\cite{swhid} & No & Partial & No & Intrinsic Hash & No & Content-addressed code IDs; supported via \code{artifact.swhid}. \\
+\code{CITATION.cff} + CRediT~\cite{citationcff,credit} & Single & No & No & No & No & Scholarly credit only; embedded in \code{contributors}. \\
+\code{lake comparator}~\cite{lean4,sutherland2026hub} & No & Yes & Yes & No & Yes & Authoritative kernel/spec equivalence gate; no licensing/CRediT. \\
+\code{QED\_LEAF}~\cite{qedleaf2026} & No & Yes & Yes & No & Yes (20/20 adv.) & Formally verified Lean admission gate; complementary to PBOM. \\
+Trust Profile~\cite{trustprofile2026} & No & Yes & Yes (C0--C3) & No & Yes & Kernel trust taxonomy; informs PBOM \code{checker\_family} design. \\
+\textbf{PBOM~v1.1.0 (this work)} & \textbf{Yes (+\cmd{NOASSERTION})} & \textbf{Yes} & \textbf{Yes (Families)} & \textbf{Via in-toto} & \textbf{Yes (12 vectors)} & \textbf{Unified Lean manifest bridging SPDX, CRediT, and checkers.} \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-In the formal verification literature, independent kernel checkers such as \texttt{lean4lean}~\cite{lean4lean}, \texttt{nanoda}~\cite{nanoda}, and cross-system logical frameworks such as \texttt{Dedukti}~\cite{dedukti} substantially shrink the trusted computing base (TCB). Likewise, \texttt{Fiat-Crypto}~\cite{fiatcrypto} and \texttt{repro-builds}~\cite{repro} pioneer reproducible cryptographic code generation. PBOM is complementary rather than competing: it wraps the \emph{output} of any checker or proof pipeline in a single machine-checkable JSON envelope suitable for CI gates, archival registries (Zenodo, Software Heritage~\cite{swh}), and automated reader verification.
+\paragraph{Formal-Verification Checkers and Admission Gates.}
+Independent type checkers---including \code{lean4lean}~\cite{lean4lean}, \code{nanoda_lib}~\cite{nanoda}, and \code{con-leche}/\code{con-ron}~\cite{conron}---as well as logical frameworks like \code{Dedukti}~\cite{dedukti} and reproducible cryptographic builders such as \code{Fiat-Crypto}~\cite{fiatcrypto,repro}, shrink the kernel TCB. In December~2026, Lean's \code{lake comparator}, Sutherland's air-gapped MIT verification protocol~\cite{sutherland2026hub}, Bajpai and Rheinbach's formally verified \code{QED\_LEAF} gate~\cite{qedleaf2026}, and the \emph{Lean Proof Trust Profile}~\cite{trustprofile2026} raised the bar for adversarial proof acceptance. PBOM does \emph{not} replace kernel-level equivalence checkers like \code{lake comparator} or \code{QED\_LEAF}; rather, it provides a lightweight, SPDX-layered, CRediT-aware JSON manifest that wraps their recorded outputs alongside deterministic source digests and optional \cmd{in-toto~v1} \code{predicateType} metadata so repositories can pass both legal/provenance and kernel-attestation audits cleanly.
 
-\section{Formal Specification of the PBOM~v1.0 Schema}
-The canonical schema (\texttt{pbom\_schema\_v1.json}) conforms to JSON Schema Draft~2020-12 and requires eight top-level keys: \texttt{pbom\_spec\_version} (\texttt{"1.0.0"}), \texttt{generated\_utc} (ISO-8601 UTC), \texttt{artifact}, \texttt{toolchain}, \texttt{licensing}, \texttt{dependencies}, \texttt{verification}, and \texttt{contributors}.
+\section{Formal Specification of PBOM~v1.1.0}
+\label{sec:spec}
 
-\begin{definition}[Canonical Tree Digest]
-Let $F = \{p_1 < p_2 < \cdots < p_m\}$ be the lexicographically sorted set of POSIX-normalized relative file paths belonging to an artifact cone (excluding build caches \texttt{.lake/} and \texttt{.git/}), and let $\mathrm{bytes}(p_i)$ be raw file contents. Define
+The canonical schema (\code{pbom_schema_v1_1.json}) conforms to JSON Schema Draft~2020-12 and accepts \code{pbom_spec_version} in $\{\cmd{"1.0.0"},\, \cmd{"1.1.0"}\}$ for backwards compatibility. Every conforming manifest \textbf{MUST} contain eight top-level keys: \code{pbom_spec_version}, \code{generated_utc} (ISO-8601 UTC), \code{artifact}, \code{toolchain}, \code{licensing}, \code{dependencies}, \code{verification}, and \code{contributors}.
+
+\begin{definition}[Cross-OS Canonical Tree Digest]\label{def:digest}
+Given a package source root $R$ (specifically \code{src/} if present, otherwise the package root), let $\mathcal{F}$ be the set of all regular (non-symlink) \code{.lean} files under $R$, excluding \code{.lake/}, \code{.git/}, and \code{__pycache__/}. For each file $f \in \mathcal{F}$:
+\begin{enumerate}
+  \item Convert its relative path under $R$ to POSIX forward-slash (\cmd{/}) separators, normalize the Unicode path string to \textbf{NFC}, and encode it as UTF-8 bytes $b(f)$.
+  \item Normalize file contents by replacing every \cmd{CRLF} (\code{0x0D 0x0A}) and standalone \cmd{CR} (\code{0x0D}) sequence with \cmd{LF} (\code{0x0A}), obtaining $\tilde{c}(f)$, and compute the lowercase 64-character ASCII hexadecimal digest $h(f) := \mathrm{SHA\text{-}256}_{\mathrm{hex}}(\tilde{c}(f))$.
+\end{enumerate}
+Sort $\mathcal{F} = \{f_1, \dots, f_m\}$ in strict ascending raw unsigned byte order of $b(f_i)$ ($b(f_1) <_{\mathrm{lex}} \cdots <_{\mathrm{lex}} b(f_m)$). The canonical tree digest is
 \[
-  \mathrm{tree\_sha256}(F) := \mathrm{SHA\text{-}256}\Bigl(\bigoplus_{i=1}^{m} \bigl(p_i \mathbin{\Vert} \texttt{0x00} \mathbin{\Vert} \mathrm{SHA\text{-}256}(\mathrm{bytes}(p_i)) \mathbin{\Vert} \texttt{0x0A}\bigr)\Bigr),
+  \mathrm{tree\_sha256}(\mathcal{F}) := \mathrm{SHA\text{-}256}_{\mathrm{hex}}\!\left(\bigoplus_{i=1}^{m} \bigl(b(f_i) \mathbin{\Vert} \code{0x00} \mathbin{\Vert} h(f_i) \mathbin{\Vert} \code{0x0A}\bigr)\right).
 \]
-where $\bigoplus$ denotes concatenation in ascending path order.
 \end{definition}
 
-\begin{proposition}[Order and Content Sensitivity]
-Under collision resistance of \texttt{SHA-256}, two source trees share an identical \texttt{tree\_sha256} if and only if they contain the exact same set of relative file paths and byte-identical contents, independent of filesystem traversal order or host OS.
+\begin{proposition}[Cross-OS Determinism and Injectivity]\label{prop:digest}
+Under collision resistance of \cmd{SHA-256}, two Lean source trees produce identical \code{tree_sha256} digests if and only if they contain the exact same set of NFC-normalized relative POSIX paths with LF-normalized byte-identical contents, independent of filesystem traversal order, macOS~NFD vs.\ Linux~NFC path decomposition, or Windows~CRLF vs.\ Unix~LF line endings.
 \end{proposition}
 \begin{proof}
-Because paths are normalized to POSIX separators and sorted lexicographically prior to hashing, directory iteration order cannot affect the serialized transcript. The unambiguous delimiters (\texttt{0x00} separating path from hex digest, \texttt{0x0A} terminating each record) ensure injective framing across distinct path/content lists, since relative POSIX paths cannot contain NUL bytes. Any modification, addition, deletion, or renaming changes the transcript and therefore yields a distinct digest except with negligible collision probability under SHA-256.
+Because every relative path is normalized to POSIX \cmd{/} and Unicode~NFC and sorted in strict ascending raw UTF-8 byte order prior to hashing, neither filesystem directory iteration order nor OS-specific Unicode decomposition (such as macOS~HFS+/APFS~NFD vs.\ Linux~NFC for accented filenames like \cmd{Alp\"oge.lean}) alters the transcript sequence. Normalizing \cmd{CRLF}/\cmd{CR} to \cmd{LF} eliminates Git checkout line-ending drift across Windows and POSIX hosts. Because POSIX paths cannot contain \code{0x00} and every inner digest $h(f_i)$ has fixed length $64$ ASCII hex characters terminated by \code{0x0A}, the framing map $\mathcal{F} \mapsto \bigoplus_i (b(f_i) \Vert \code{0x00} \Vert h(f_i) \Vert \code{0x0A})$ is strictly injective. Therefore, any file addition, deletion, rename, or content change alters the outer input and produces a distinct digest except with negligible collision probability under \cmd{SHA-256}.
 \end{proof}
 
-\subsection{Key Block Semantics}
+\subsection{Normative Field Semantics (BCP~14)}
 \begin{itemize}
-  \item \textbf{\texttt{artifact}:} Human-readable name, version, optional DOI/URL, root modules, exact \texttt{certified\_declarations} array, file count, non-empty LOC, maximum import-DAG depth, and \texttt{tree\_sha256}.
-  \item \textbf{\texttt{toolchain}:} Prover identifier (\texttt{lean4}, \texttt{rocq}, \texttt{isabelle}), exact version string read from \texttt{lean-toolchain}, compiler flags, and host OS/architecture.
-  \item \textbf{\texttt{licensing.layers}:} Scope-separated SPDX entries~\cite{spdx}. When upstream proof files lack an explicit license, PBOM mandates \texttt{spdx\_id = "NOASSERTION"} rather than inheriting a downstream wrapper license. Closed-source internal certificates use \texttt{LicenseRef-Proprietary-\allowbreak Private-IP}.
-  \item \textbf{\texttt{dependencies}:} Transitive packages parsed from \texttt{lake-manifest.json} with upstream URLs, 40-hex commit hashes, and SPDX tags (e.g., \texttt{Apache-2.0} for Mathlib/Batteries/Aesop/Qq, \texttt{MIT} for \texttt{Cli}).
-  \item \textbf{\texttt{verification}:} Contains three structured sub-objects: \texttt{kernel\_checkers} (per-checker pass/fail, observed axiom set, elapsed seconds, and \texttt{standard\_axioms\_only} gate verifying membership in $\{\texttt{propext},\, \texttt{Classical.choice},\, \texttt{Quot.sound}\}$), \texttt{static\_anticheat}, and \texttt{semantic\_non\_vacuity}.
-  \item \textbf{\texttt{contributors}:} Separates \texttt{human\_contributors} (name, ORCID, affiliation, CRediT roles) from \texttt{automated\_tools} (tool name, version/model, role, boolean \texttt{deterministic} flag).
+  \item \textbf{\code{artifact}:} \textbf{MUST} record \code{name}, \code{version}, \code{root_modules}, \code{source_file_count}, \code{nonempty_loc}, and 64-hex lowercase \code{tree_sha256}; \textbf{SHOULD} include \code{canonicalization}, \code{doi}, \code{repository_url}, and \code{swhid} (\cmd{ISO/IEC~18670:2025})~\cite{swhid}. For closed-IP certificates, setting \code{privacy_redacted = true} \textbf{MAY} replace proprietary module/declaration names with \code{sha256:} commitments so trade-secret internal architecture is not leaked.
+  \item \textbf{\code{toolchain}:} \textbf{MUST} specify \code{prover} and exact \code{version} (read from \code{lean-toolchain}). While the schema reserves enum tags for \code{rocq}, \code{isabelle}, \code{agda}, \code{hol-light}, and \code{metamath}, the v1.1.0 reference generator \code{pbom_gen.py} natively implements \textbf{Lean~4} only; adapters for other provers are explicitly deferred to future revisions.
+  \item \textbf{\code{licensing.layers}:} \textbf{MUST} contain at least one scope-separated SPDX~3.0 entry~\cite{spdx}. When upstream proof files lack an explicit license, conforming generators \textbf{MUST} emit \code{spdx_id = "NOASSERTION"} and \textbf{MUST NOT} silently inherit a downstream wrapper license. Closed-source artifacts \textbf{SHOULD} use \code{LicenseRef-Proprietary-Private-IP}.
+  \item \textbf{\code{dependencies}:} \textbf{MUST} enumerate transitive packages from \code{lake-manifest.json} with upstream URLs, 40-hex commit SHAs, and SPDX tags (defaulting unknown dependencies to \cmd{NOASSERTION}).
+  \item \textbf{\code{verification}:} \textbf{MUST} record \code{kernel_checkers} (including \code{checker_name}, \code{checker_version}, \code{status}, \code{axioms_observed}, and \textbf{SHOULD} record \code{checker_family} and \code{checker_binary_sha256} so independent kernel families are never conflated), \code{static_anticheat} ($12$ bypass counters), and \code{semantic_non_vacuity} (explicitly noting syntactic screening scope).
+  \item \textbf{\code{contributors}:} \textbf{MUST} separate \code{human_contributors} (name, ORCID, affiliation, CRediT roles~\cite{credit}) from \code{automated_tools} (tool name, version/model, role, boolean \code{deterministic} flag).
 \end{itemize}
 
-\subsection{Illustrative Sealed Manifest Excerpt}
-To keep this specification self-contained, Listing~\ref{lst:pbom} reproduces an exact excerpt emitted by \texttt{gatekeeper\_pbom\_sealer.py} against \texttt{pbom\_schema\_v1.json}.
+\subsection{Complete Schema-Valid PBOM~v1.1.0 Manifest}
+Unlike abbreviated sketches, Listing~\ref{lst:pbom} presents a \emph{complete} manifest containing all eight mandatory top-level blocks and validating verbatim against \code{pbom_schema_v1_1.json}.
 
-\begin{lstlisting}[caption={Abbreviated schema-valid PBOM~v1.0.0 manifest emitted for \texttt{RamseyR37Cert.lean}.},label={lst:pbom}]
+\begin{lstlisting}[caption={Complete schema-valid PBOM~v1.1.0 manifest (generated by \texttt{pbom\_gen.py -{-}in-toto}) demonstrating all eight required top-level blocks, canonicalization metadata, extended 12-vector anti-cheat counters, and CRediT/tool separation.},label={lst:pbom}]
 {
-  "pbom_spec_version": "1.0.0",
+  "pbom_spec_version": "1.1.0",
+  "generated_utc": "2026-12-23T20:51:00Z",
+  "in_toto_predicate_type": "https://mathadoor-labs.github.io/schemas/pbom/v1.1",
   "artifact": {
-    "name": "ramsey_r37_gt22_cert",
-    "root_modules": ["RamseyR37Cert"],
-    "source_file_count": 1,
-    "tree_sha256": "<64-hex canonical digest>"
+    "name": "witt_vanishing_atlas", "version": "1.1.0",
+    "doi": "10.5281/zenodo.25487889",
+    "repository_url": "https://github.com/mathadoor-labs/abc-further-cones",
+    "swhid": null, "privacy_redacted": false,
+    "root_modules": ["New.WittVanishing.Atlas.Basic"],
+    "certified_declarations": ["WittVanishing.ChartFamily.ClearsPoles.of_pos"],
+    "source_file_count": 131, "nonempty_loc": 19222, "max_dag_depth": 13,
+    "tree_sha256": "b6bbcb0f5316cac4638ab37841705944162735a2d523f536acea18e11857b7ea",
+    "canonicalization": {
+      "digest_algorithm": "SHA-256", "path_separator": "/",
+      "path_unicode_normalization": "NFC", "sort_order": "utf8_bytes_asc",
+      "line_endings": "LF", "hex_case": "lowercase", "symlinks_excluded": true,
+      "record_format": "path_utf8 || 0x00 || file_sha256_hex || 0x0A"
+    }
   },
-  "toolchain": { "prover": "lean4", "version": "v4.35.0" },
+  "toolchain": { "prover": "lean4", "version": "leanprover/lean4:v4.36.0",
+    "compiler_flags": ["autoImplicit=false"], "os_arch": "linux-x86_64" },
   "licensing": {
-    "layers": [{ "scope": "RamseyR37Cert.lean", "spdx_id": "Apache-2.0" }]
+    "layers": [
+      { "scope": "src/**/*.lean", "spdx_id": "Apache-2.0",
+        "copyright_holders": ["Anthropic, PBC"], "notice_file": "NOTICE" },
+      { "scope": "pbom.json, verify_all.sh", "spdx_id": "Apache-2.0",
+        "copyright_holders": ["Kasim Emre Aksoy"], "notice_file": null }
+    ]
   },
+  "dependencies": [
+    { "name": "mathlib", "source_url": "https://github.com/leanprover-community/mathlib4",
+      "pinned_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842", "spdx_id": "Apache-2.0", "inherited": false }
+  ],
   "verification": {
     "kernel_checkers": [{
-      "checker_name": "lean4_kernel", "checker_version": "v4.35.0",
-      "status": "PASS", "axioms_observed": ["propext"],
-      "standard_axioms_only": true
+      "checker_name": "nanoda_bin_rust", "checker_family": "nanoda-rust",
+      "checker_version": "0.4.17", "checker_binary_sha256": "8241c5e6baa29490...",
+      "status": "PASS", "axioms_observed": ["propext", "Classical.choice", "Quot.sound"],
+      "standard_axioms_only": true, "elapsed_seconds": 34.85
     }],
     "static_anticheat": {
-      "sorry": 0, "admit": 0, "axiom": 0, "native_decide": 0,
-      "unsafe": 0, "implemented_by": 0, "extern": 0, "clean": true
+      "sorry": 0, "admit": 0, "custom_axiom": 0, "native_decide": 0, "unsafe": 0,
+      "implemented_by": 0, "extern": 0, "debug_skip_kernel_tc": 0, "csimp": 0,
+      "partial_def": 0, "unsafe_cast": 0, "add_decl_without_checking": 0, "clean": true
     },
-    "semantic_non_vacuity": { "statement_audit_status": "CLEAN" }
+    "semantic_non_vacuity": {
+      "vacuous_prop_true": 0, "vacuous_prop_false": 0, "statement_audit_status": "CLEAN",
+      "scope_note": "Syntactic screening only; semantic faithfulness requires human or bridge-theorem review."
+    }
+  },
+  "contributors": {
+    "human_contributors": [{ "name": "Kasim Emre Aksoy", "orcid": "0009-0009-9200-5274",
+      "affiliation": "Independent Researcher, Istanbul, Turkiye",
+      "credit_roles": ["Data curation", "Software", "Validation", "Writing - original draft"] }],
+    "automated_tools": [{ "tool_name": "pbom_gen.py", "version_or_model": "1.1.0",
+      "role": "Deterministic cross-OS DAG hashing and static screening", "deterministic": true }]
   }
 }
 \end{lstlisting}
 
-\section{Reference Generator, Static Audit, and Threat Model}
-The reference CLI \texttt{pbom\_gen.py} (\texttt{Apache-2.0}, standard-library Python~3) parses \texttt{lean-toolchain} and \texttt{lake-manifest.json}, computes the import DAG depth and canonical \texttt{tree\_sha256}, and strips both line comments (\texttt{-- ...}) and arbitrarily nested block comments (\texttt{/- ... -/}) via a linear-time depth counter before scanning for TCB-expanding tokens (\texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, \texttt{native\_decide}, \texttt{unsafe}, \texttt{implemented\_by}, \texttt{extern}). Stripping nested block comments prevents both false positives (keywords mentioned in docstrings) and naive evasion. Semantic non-vacuity checks flag degenerate target definitions such as \texttt{Prop := True} or \texttt{Prop := False}.
+\section{Reference Generator, Hardened Static Screening, and Threat Model}
+\label{sec:threat}
 
-\subsection{Threat Model and Explicit Limitations}
-A credible standard must clearly separate guarantees from non-goals:
+The zero-dependency reference generator \code{pbom_gen.py} (\cmd{Apache-2.0}) implements Definition~\ref{def:digest} verbatim alongside a compiled C-speed regular-expression token lexer (\code{strip_lean_comments}). Before counting anti-cheat or vacuity patterns, the lexer strips \cmd{-{-}} line comments and arbitrarily nested \cmd{/- ... -/} block comments while explicitly recognizing and neutralizing double-quoted string literals (\cmd{"..."}), character literals (\cmd{'...'}), and Lean guillemet-escaped identifiers (\cmd{\guillemotleft...\guillemotright}). Neutralizing string and guillemet interiors defeats comment-blindness evasions such as placing \cmd{"/-"} inside a string constant prior to a hidden \cmd{axiom}. The static scanner checks $12$ TCB-expanding/bypass patterns (the core~$7$ plus \code{debug.skipKernelTC}, \cmd{@[csimp]}, \cmd{partial}, \code{unsafeCast}, and \code{addDeclWithoutChecking}) and rejects compiler-trusting axioms (\code{Lean.ofReduceBool}, \code{Lean.trustCompiler}, \code{sorryAx}) during \cmd{-{-}ci-check}.
+
+\subsection{Explicit Threat Model and Boundaries}
 \begin{itemize}
-  \item \textbf{In scope (guaranteed by PBOM + CI replay):} Detection of modified/tampered files relative to \texttt{tree\_sha256}, explicit identification of unlicensed (\texttt{NOASSERTION}) upstream scopes, deterministic capture of non-standard axioms or \texttt{native\_decide} dependencies, and machine-verifiable recording of independent checker passes.
-  \item \textbf{Out of scope (not guaranteed automatically):}
-    (1)~\emph{Mathematical faithfulness:} A clean proof of a \emph{misformalized} statement still passes all kernel checkers; human review of theorem statements remains indispensable.
-    (2)~\emph{Metaprogramming obfuscation:} Adversarial Lean macros could synthesize axioms or bypass token-level static scans; hence PBOM treats kernel-level \texttt{\#print axioms} and independent external checkers (\texttt{nanoda}, \texttt{leanchecker --fresh})---not regex counters alone---as the primary soundness gate.
-    (3)~\emph{Self-attested CI logs:} Unless independently re-executed by a verifier or third-party CI runner, a JSON manifest is only as trustworthy as its signer or replay script.
+  \item \textbf{In scope (guaranteed by PBOM~v1.1.0 + independent replay):} Bit-exact cross-OS detection of file tampering via \code{tree_sha256}, mandatory \cmd{NOASSERTION} flagging of unlicensed upstream scopes, deterministic capture of $12$ static Lean~4 bypass vectors (including string/guillemet evasion), hash-only redaction of closed-IP identifiers (\cmd{-{-}redact-private-ip}), and structured recording of kernel families, binary SHA-256 digests, and observed axioms.
+  \item \textbf{Out of scope (explicit non-goals):}
+    (1)~\emph{Semantic mathematical faithfulness:} Neither PBOM nor syntactic \cmd{Prop := True} screening guarantees that a formalized statement matches its intended textbook theorem or that custom hypotheses are satisfiable~\cite{schiller2026}; bridge theorems against Mathlib-only targets (e.g., \code{lake comparator}~\cite{sutherland2026hub}, \code{QED\_LEAF}~\cite{qedleaf2026}) and human statement audits remain mandatory.
+    (2)~\emph{Adversarial metaprogramming \& Lakefile injection:} Arbitrary Lean elaborator macros or malicious \code{lakefile.lean} plugins could bypass token-level scans; PBOM therefore treats isolated kernel replay across multiple independent checker families (recording binary SHA-256 digests to guard against version-specific kernel bugs) as the primary soundness gate.
+    (3)~\emph{Cryptographic authenticity without signing:} An unsigned \code{pbom.json} file is self-attested; for high-assurance venues, PBOM~v1.1.0 emits \code{in_toto_predicate_type} so the manifest can be wrapped inside a signed \cmd{in-toto~v1} DSSE / Sigstore bundle~\cite{intoto,slsa}.
 \end{itemize}
 
-\section{Empirical Validation}
-We evaluate PBOM~v1.0 in two complementary settings: (i)~multi-thousand-file external Lean~4 proof cones across three Lean releases, and (ii)~a live $15$-certificate automated sealing suite spanning mathematics, systems, control, grids, lattices, PDEs, and combinatorics.
+\section{Empirical Validation: Adversarial Tests and Real-Cone Scaling}
+\label{sec:eval}
 
-\subsection{External Proof Cones and Live CI Verification}
-Table~\ref{tab:external} reports validation runs on three real Lean~4 proof cones spanning \texttt{v4.33.1}, \texttt{v4.34.1}, and \texttt{v4.36.0}. For \texttt{witt\_vanishing\_core}, six independent checkers (\texttt{lean4}, \texttt{leanchecker}, \texttt{leanchecker --fresh}, \texttt{nanoda\_bin}, \texttt{con-leche --verified}, \texttt{con-ron --verified}) passed locally with standard axioms only, and the lightweight companion repository executes an automated GitHub Actions PBOM validation job (\texttt{pbom-verify.yml}, passing in $14$\,s, verifying schema validity, key integrity, and $12/12$ \texttt{SHA256SUMS.txt} hashes).
+All benchmarks below ran on an Intel Core Ultra~9~275HX ($24$ logical CPUs, $62$\,GiB RAM, Python~3.12, \cmd{linux-x86\_64}) and are fully reproducible via \cmd{python3 test\_pbom\_adversarial.py}.
+
+\subsection{Adversarial, Negative, Cross-OS, and Zero-FP Test Suite (14/14 PASS)}
+To evaluate robustness against realistic Lean~4 evasions and cross-platform drift, Table~\ref{tab:adv} summarizes our $14$-case automated test suite (\code{test_pbom_adversarial.py}). Every adversarial evasion ($10/10$ negative bypass/vacuity probes) was flagged with $100\%$ recall, cross-OS NFC/LF vs.\ NFD/CRLF hashing produced bit-identical digests (\code{d88849a0d260...} on \cmd{Alp\"oge.lean}), and the nested-comment docstring control yielded $0$ false positives.
 
 \begin{table}[h]
 \centering
-\caption{Live PBOM~v1.0 CLI validation on three external Lean~4 proof cones.}
+\caption{PBOM~v1.1.0 automated adversarial, cross-OS canonicalization, privacy-redaction, and zero-false-positive test suite (\texttt{test\_pbom\_adversarial.py}: 14/14 PASS).}
+\label{tab:adv}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\begin{tabular}{@{}llllc@{}}
+\toprule
+\textbf{ID} & \textbf{Test Scenario / Attack Vector} & \textbf{Expected Gate Outcome} & \textbf{Observed Output} & \textbf{Result} \\
+\midrule
+T01 & String literal \texttt{"/-"} comment-blindness evasion before \texttt{axiom} & Flagged (\texttt{custom\_axiom=1}) & \texttt{clean=False, custom\_axiom=1} & PASS \\
+T02 & Guillemet \texttt{\guillemotleft/-\guillemotright} identifier evasion before \texttt{sorry} & Flagged (\texttt{sorry=1}) & \texttt{clean=False, sorry=1} & PASS \\
+T03 & \texttt{set\_option debug.skipKernelTC true} & Flagged (\texttt{debug\_skip\_kernel\_tc=1}) & \texttt{clean=False, debug\_skip\_kernel\_tc=1} & PASS \\
+T04 & \texttt{@[csimp]} compiler rewrite smuggling & Flagged (\texttt{csimp=1}) & \texttt{clean=False, csimp=1} & PASS \\
+T05 & \texttt{partial} non-terminating definition & Flagged (\texttt{partial\_def=1}) & \texttt{clean=False, partial\_def=1} & PASS \\
+T06 & \texttt{unsafeCast} type-safety bypass & Flagged (\texttt{unsafe\_cast=1}) & \texttt{clean=False, unsafe\_cast=1} & PASS \\
+T07 & \texttt{addDeclWithoutChecking} metaprogramming bypass & Flagged (\texttt{add\_decl\_without\_checking=1}) & \texttt{clean=False, add\_decl\_without\_checking=1} & PASS \\
+T08 & \texttt{native\_decide} compiler-TCB expansion & Flagged (\texttt{native\_decide=1}) & \texttt{clean=False, native\_decide=1} & PASS \\
+T09 & \texttt{@[implemented\_by]} + \texttt{@[extern]} FFI hooks & Flagged (\texttt{impl=1, extern=1}) & \texttt{impl=1, extern=1} & PASS \\
+T10 & Syntactic vacuous \texttt{Prop := True} / \texttt{Prop := False} & \texttt{REQUIRES\_MANUAL\_REVIEW (1, 1)} & \texttt{REQUIRES\_MANUAL\_REVIEW (1, 1)} & PASS \\
+T11 & Cross-OS \texttt{Alp\"oge.lean} (NFC+LF vs.\ NFD+CRLF) & Bit-identical 64-hex \texttt{tree\_sha256} & \texttt{match=True (d88849a0d260...)} & PASS \\
+T12 & Unlicensed upstream + \texttt{-{-}redact-private-ip} mode & \texttt{NOASSERTION} / \texttt{LicenseRef-Proprietary...} & Exact match on both layers & PASS \\
+T13 & Nested \texttt{/- ... -/} docstrings containing all banned words & \texttt{CLEAN} (0 false positives) & \texttt{clean=True, vacuity=CLEAN} & PASS \\
+T14 & End-to-end CLI + Schema~v1.1 + \texttt{in-toto} + redaction & Schema-valid \& \texttt{sha256:} redacted decls & \texttt{in\_toto=True, redacted=True} & PASS \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Public External Lean~4 Cone Scaling and Checker-Family Verification}
+Table~\ref{tab:external} reports live \code{pbom_gen.py} execution across four publicly archived external Lean~4 proof cones spanning Lean~\cmd{v4.33.1}, \cmd{v4.34.1}, and \cmd{v4.36.0} (every cone is downloadable via cited Zenodo DOIs and pinned upstream commits). Scanning scales linearly at $\approx 130{,}000$~LOC/s while keeping peak subprocess RSS under $29$\,MiB even at $4{,}889$ files ($612{,}423$~LOC). All four cones pass all $12$ anti-cheat detectors with zero hits.
+
+For \code{witt_vanishing_atlas} and \code{witt_vanishing_core}~\cite{aksoy2026abc}, local kernel attestation comprised \textbf{six verification runs across three independent checker families} bundled in \code{leanprover/lean4:v4.36.0}: the C++ reference family (\cmd{lean4}, \cmd{leanchecker -{-}from-export}, \cmd{leanchecker-paranoid -{-}from-export}), the independent Rust kernel \cmd{nanoda\_bin~0.4.17}~\cite{nanoda}, and the formally verified twin checkers \cmd{con-leche -{-}verified} and \cmd{con-ron -{-}verified}~\cite{conron} (all observing strictly $\{\code{propext},\, \code{Classical.choice},\, \code{Quot.sound}\}$). The lightweight GitHub Actions CI gate (\code{pbom-verify.yml} on \code{mathadoor-labs/abc-further-cones} and \code{mathadoor-labs/pbom-standard}) validates schema conformance and \code{SHA256SUMS.txt} in $13$--$15$\,s (explicitly a metadata/checksum check, not a Lean kernel rebuild).
+
+\begin{table}[h]
+\centering
+\caption{Live \texttt{pbom\_gen.py} v1.1.0 scaling benchmarks across four publicly archived Lean~4 proof cones (Intel Core Ultra~9~275HX, Python~3.12; all 12 static bypass vectors $= 0$).}
 \label{tab:external}
-\scriptsize
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llrrrl@{}}
+\scriptsize
+\begin{tabular}{@{}lllrrrrrll@{}}
 \toprule
-\textbf{Artifact Cone} & \textbf{Lean} & \textbf{Files / Non-Empty LOC} & \textbf{Depth} & \textbf{Upstream SPDX} & \textbf{Anti-Cheat / Vacuity} \\
+\textbf{Public Artifact Cone} & \textbf{Archive / Upstream Ref.} & \textbf{Lean} & \textbf{Files} & \textbf{LOC} & \textbf{Depth} & \textbf{Time (ms)} & \textbf{Peak RSS} & \textbf{Upstream SPDX} & \textbf{\texttt{tree\_sha256} (v1.1)} \\
 \midrule
-\texttt{u3\_exists\_unobstructed}~\cite{aksoy2026} & \texttt{v4.33.1} & $47$ / $6{,}302$ & $5$ & \texttt{NOASSERTION} & Clean / Clean \\
-\texttt{witt\_vanishing\_core} & \texttt{v4.36.0} & $580$ / $108{,}183$ & $33$ & \texttt{Apache-2.0} & Clean / Clean (6/6 chk.) \\
-\texttt{morton\_silverman\_preperiodic} & \texttt{v4.34.1} & $4{,}889$ / $612{,}423$ & $26$ & \texttt{Apache-2.0} & Clean / Clean \\
+\texttt{u3\_exists\_unobstructed} & Zenodo~\cite{aksoy2026corgk} (Alp\"oge) & \texttt{v4.33.1} & 47 & 6,302 & 5 & 38.68 & 17.91\,MiB & \texttt{NOASSERTION} & \texttt{39863e52bb73\ldots} \\
+\texttt{witt\_vanishing\_atlas} & Zenodo~\cite{aksoy2026abc} (\texttt{6b1a33c1}) & \texttt{v4.36.0} & 131 & 19,222 & 13 & 105.31 & 18.25\,MiB & \texttt{Apache-2.0} & \texttt{b6bbcb0f5316\ldots} \\
+\texttt{witt\_vanishing\_core} & Zenodo~\cite{aksoy2026abc} (\texttt{6b1a33c1}) & \texttt{v4.36.0} & 580 & 108,183 & 33 & 583.00 & 19.51\,MiB & \texttt{Apache-2.0} & \texttt{6a6ab36e4d51\ldots} \\
+\texttt{morton\_silverman\_preperiodic} & Zenodo~\cite{aksoy2026abc} (\texttt{d4095ece}) & \texttt{v4.34.1} & 4,889 & 612,423 & 26 & 4,717.93 & 28.43\,MiB & \texttt{Apache-2.0} & \texttt{e52160f7e344\ldots} \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\subsection{Automated 15-Certificate Sealing Suite (Lean~v4.35.0)}
-Integrating \texttt{pbom\_gen.py} into an automated build gate (\texttt{gatekeeper\_pbom\_sealer.py}) seals $15$ independent Lean~\texttt{v4.35.0} certificates in a single batch (Table~\ref{tab:sealer}). Every artifact passes Draft~2020-12 schema validation with zero compiler warnings, zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms only. Notably, two closed-source runtime-stability certificates are cleanly tagged \texttt{LicenseRef-Proprietary-Private-IP} without disclosing proprietary source code, demonstrating PBOM's ability to handle mixed public/private licensing boundaries.
-
-\begin{table}[h]
-\centering
-\caption{Summary of the $15/15$ live Lean~\texttt{v4.35.0} PBOM~v1.0 sealing suite (\texttt{schema-valid}, $0$ warnings, $0$ \texttt{sorry}/\texttt{native\_decide}).}
-\label{tab:sealer}
-\scriptsize
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lclc@{}}
-\toprule
-\textbf{Sealed Certificate} & \textbf{Decls} & \textbf{SPDX Layer} & \textbf{Axioms (Union)} \\
-\midrule
-\texttt{general\_abelian\_erh\_cubic\_qzeta7} & $3$ & \texttt{Apache-2.0} & \texttt{propext, Classical.choice, Quot.sound} \\
-\texttt{ramsey\_r45\_gt24\_z24\_circulant} & $7$ & \texttt{Apache-2.0} & \texttt{propext, Quot.sound} \\
-\texttt{ramsey\_r37\_gt22\_cert} & $4$ & \texttt{Apache-2.0} & \texttt{propext} \\
-\texttt{golay24\_decoder\_cert} & $4$ & \texttt{Apache-2.0} & \texttt{propext} \\
-\texttt{ieee30\_acopf\_cert} / \texttt{ieee57\_acopf\_cert} & $4$ / $5$ & \texttt{Apache-2.0} & Standard 3 \\
-\texttt{leech24\_voronoi\_shell\_cert} & $4$ & \texttt{Apache-2.0} & Standard 3 \\
-\texttt{radii\_poly\_3d\_burgers\_cert} / \texttt{4d\_fluid\_cert} & $2$ / $2$ & \texttt{Apache-2.0} & Standard 3 \\
-\texttt{ramanujan\_expander\_bsw\_cert} & $5$ & \texttt{Apache-2.0} & Standard 3 \\
-\texttt{tensor\_frontier\_v10\_certs} & $6$ & \texttt{Apache-2.0} & Standard 3 \\
-\texttt{pnp\_asymmetry\_skeleton\_cert} & $6$ & \texttt{Apache-2.0} & Standard 3 \\
-\texttt{ramanujan\_leech\_expander\_cert} & $6$ & \texttt{Apache-2.0} & Standard 3 (4/6 zero-axiom) \\
-\texttt{banach\_dual\_cortex\_stability\_cert} & $4$ & \texttt{LicenseRef-Proprietary-Private-IP} & Standard 3 \\
-\texttt{banach\_cbf\_runtime\_guard\_cert} & $4$ & \texttt{LicenseRef-Proprietary-Private-IP} & Standard 3 \\
-\midrule
-\textbf{Total: 15/15 PASS} & $\mathbf{66}$ & \textbf{13 Open / 2 Private-IP} & \textbf{Standard Only (0 Custom)} \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
+\subsection{Synthetic Closed-IP Redaction Profile (Publicly Reproducible)}
+Rather than citing unverifiable proprietary project names in a public specification, the \code{examples/} directory of \code{pbom-standard} ships a transparent synthetic closed-IP simulation generated via \cmd{pbom\_gen.py -{-}redact-private-ip -{-}in-toto} (verified in test~T14). In this mode, the public manifest publishes \code{spdx_id = "LicenseRef-Proprietary-Private-IP"}, \code{privacy_redacted = true}, the canonical \code{tree_sha256}, observed kernel axioms, and 0-hit anti-cheat counters, while replacing internal module and declaration names with 16-hex \code{sha256:} commitments---preserving auditability for external verifiers without disclosing proprietary source architecture.
 
 \section{Adoption Path and Conclusion}
-Repositories can adopt PBOM~v1.0 incrementally in three steps: (1)~run \texttt{pbom\_gen.py} in CI alongside \texttt{lake-manifest.json} and \texttt{CITATION.cff}; (2)~attach external multi-checker logs (\texttt{nanoda}, \texttt{leanchecker --fresh}) under \texttt{verification.kernel\_checkers}; and (3)~bundle the resulting \texttt{pbom.json} with archival releases (Zenodo, arXiv, Software Heritage). Future revisions (\texttt{v1.1+}) may add first-class bindings for Rocq/Coq, Isabelle/HOL, and cryptographic Sigstore signing envelopes. By separating objective supply-chain facts from normative credit debates, PBOM provides a practical, minimal trust layer for modern formal mathematics.
+\label{sec:conclusion}
 
-\begin{thebibliography}{14}
-\bibitem{lean4} L.~de Moura and S.~Ullrich, \emph{The Lean 4 Theorem Prover and Programming Language}, CADE-28, LNCS 12699, pp.~625--635, 2021.
-\bibitem{mathlib} The mathlib Community, \emph{The Lean Mathematical Library}, CPP 2020, ACM, pp.~367--381, 2020.
-\bibitem{nanoda} A.~Carneiro et al., \emph{nanoda: An independent Lean 4 kernel checker in Rust}, \url{https://github.com/ammkrn/nanoda_lib}, 2024--2026.
-\bibitem{lean4lean} M.~Carneiro, \emph{Lean4Lean: A verified typechecker for Lean 4 in Lean 4}, arXiv:2403.14064, 2024.
-\bibitem{dedukti} A.~Assaf, G.~Burel, R.~Cauderlier, D.~Delahaye, G.~Dowek, C.~Dubois, F.~Gilbert, P.~Halmagrand, O.~Hermant, and R.~Saillard, \emph{Dedukti: a Logical Framework based on the $\lambda\Pi$-Calculus Modulo Theory}, 2016.
-\bibitem{fiatcrypto} A.~Erbsen, J.~Philipoom, J.~Gross, R.~Sloan, and A.~Chlipala, \emph{Simple High-Level Code for Cryptographic Arithmetic --- With Proofs, Without Compromises}, IEEE S\&P, pp.~1202--1219, 2019.
-\bibitem{spdx} Linux Foundation, \emph{SPDX Specification v2.3 / v3.0 (ISO/IEC 5962)}, \url{https://spdx.dev}.
-\bibitem{cyclonedx} OWASP Foundation, \emph{CycloneDX Bill of Materials Standard v1.6 (ECMA-424)}, \url{https://cyclonedx.org}.
-\bibitem{slsa} OpenSSF, \emph{Supply-chain Levels for Software Artifacts (SLSA) v1.0}, \url{https://slsa.dev}.
-\bibitem{intoto} S.~Torres-Arias, H.~Afzali, T.~K.~Kuppusamy, R.~Curtmola, and J.~Cappos, \emph{in-toto: Providing farm-to-table guarantees for bits and bytes}, USENIX Security, 2019.
-\bibitem{repro} C.~Lamb and S.~Zacchiroli, \emph{Reproducible Builds: Increasing the Integrity of Software Supply Chains}, IEEE Software 39(2), pp.~62--70, 2022.
-\bibitem{swh} R.~Di Cosmo and S.~Zacchiroli, \emph{Software Heritage: Why and How to Preserve Software Source Code}, iPRES 2017.
-\bibitem{citationcff} S.~Druskat et al., \emph{Citation File Format (CITATION.cff) v1.2.0}, Zenodo, 2021.
-\bibitem{credit} NISO, \emph{ANSI/NISO Z39.104-2022: CRediT (Contributor Roles Taxonomy)}, 2022.
-\bibitem{aksoy2026} K.~E.~Aksoy, \emph{Standalone Minimal-Cone Extractions of the Unitary $U(3)$ and Symplectic $\mathrm{GSp}_4$ Engines from Alp\"oge's GRH Lean~4 Archive}, Zenodo v1.1.0, \url{https://doi.org/10.5281/zenodo.25409153}, Dec.~2026.
+Lean~4 repositories can adopt PBOM~v1.1.0 incrementally in three steps:
+(1)~run \cmd{python3 pbom\_gen.py <pkg\_dir> -{-}ci-check -{-}in-toto -{-}out pbom.json} alongside \code{lake-manifest.json} and \code{CITATION.cff};
+(2)~record multi-family kernel verification runs (\code{lean4}/\code{leanchecker}, \code{nanoda_lib}, \code{con-leche}/\code{con-ron}, or \code{lean4lean}) together with binary SHA-256 digests under \code{verification.kernel_checkers}; and
+(3)~bundle \code{pbom.json} with Zenodo, arXiv, or Software Heritage (\code{SWHID}) releases, optionally wrapping the payload inside a signed \cmd{in-toto~v1} DSSE/Sigstore envelope for high-assurance venues.
+Future work (\code{v2.0}) will add native parser adapters for Rocq/Coq and Isabelle/HOL alongside direct \code{lake comparator} bridge-attestation fields.
+
+\appendix
+
+\section{PBOM~v1.1.0 Schema Summary and External Standards Mapping}
+\label{app:schema}
+
+Table~\ref{tab:schema} summarizes all top-level blocks of \code{pbom_schema_v1_1.json} (JSON Schema Draft~2020-12) together with their interoperability mapping to \cmd{SPDX~3.0}~\cite{spdx}, \cmd{in-toto~v1}~\cite{intoto}, \cmd{SWHID}~\cite{swhid}, and \cmd{CRediT}~\cite{credit}.
+
+\begin{table}[h]
+\centering
+\caption{Normative top-level schema summary of \texttt{pbom\_schema\_v1\_1.json} and cross-standard interoperability mapping.}
+\label{tab:schema}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Top-Level Key} & \textbf{Req.} & \textbf{Core Fields \& Constraints} & \textbf{Interoperability Mapping} \\
+\midrule
+\texttt{pbom\_spec\_version} & MUST & Enum \texttt{"1.0.0"} or \texttt{"1.1.0"} & SemVer 2.0 backwards-compatible minor profile \\
+\texttt{generated\_utc} & MUST & ISO-8601 UTC \texttt{date-time} & \texttt{SPDX 3.0 CreationInfo.created} \\
+\texttt{in\_toto\_predicate\_type} & MAY & URI \texttt{.../schemas/pbom/v1.1} & \texttt{in-toto v1 Statement.predicateType} (DSSE) \\
+\texttt{artifact} & MUST & \texttt{name, version, root\_modules, tree\_sha256}, \texttt{canonicalization}, \texttt{swhid}, \texttt{privacy\_redacted} & \texttt{SWHID (ISO/IEC 18670:2025)}, \texttt{in-toto subject} \\
+\texttt{toolchain} & MUST & \texttt{prover} enum, exact \texttt{version}, \texttt{compiler\_flags}, \texttt{os\_arch} & \texttt{SLSA v1.2 BuildDefinition.buildType} \\
+\texttt{licensing} & MUST & \texttt{layers[]} ($\ge 1$): \texttt{scope, spdx\_id} (\texttt{NOASSERTION} if unlicensed), \texttt{copyright\_holders} & \texttt{SPDX 3.0 (ISO/IEC 5962:2026)} Licensing Profile \\
+\texttt{dependencies} & MUST & Array of \texttt{\{name, source\_url, pinned\_rev, spdx\_id, inherited\}} & \texttt{lake-manifest.json} $\to$ \texttt{SPDX 3.0 / CycloneDX 1.7} \\
+\texttt{verification} & MUST & \texttt{kernel\_checkers[]} (\texttt{checker\_family, binary\_sha256, axioms}), 12 \texttt{static\_anticheat}, \texttt{semantic\_non\_vacuity} & \texttt{SLSA v1.2} / \texttt{CycloneDX CDXA} / \texttt{QED\_LEAF} \\
+\texttt{contributors} & MUST & \texttt{human\_contributors[]} (ORCID + CRediT) \& \texttt{automated\_tools[]} (\texttt{deterministic} bool) & \texttt{ANSI/NISO Z39.104-2022} + \texttt{CITATION.cff v1.2} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{thebibliography}{24}
+
+\bibitem{lean4}
+L.~de~Moura and S.~Ullrich, \emph{The Lean~4 Theorem Prover and Programming Language}, in Automated Deduction -- CADE~28, LNCS vol.~12699, Springer, 2021, pp.~625--635.
+
+\bibitem{mathlib}
+The mathlib Community, \emph{The Lean Mathematical Library}, in Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ on Certified Programs and Proofs (CPP~2020), ACM, 2020, pp.~367--381.
+
+\bibitem{nanoda}
+C.~Bailey (\code{ammkrn}), \emph{\code{nanoda_lib} / \code{nanoda_bin} (v0.4.17): An Independent Type Checker for Lean~4 in Rust}, \url{https://github.com/ammkrn/nanoda_lib}, 2021--2026.
+
+\bibitem{lean4lean}
+M.~Carneiro, \emph{Lean4Lean: Verifying a Typechecker for Lean, in Lean}, in 31st Int.\ Conf.\ on Types for Proofs and Programs (TYPES~2025), LIPIcs vol.~384, Schloss Dagstuhl, 2026, pp.~2:1--2:23, \href{https://doi.org/10.4230/LIPIcs.TYPES.2025.2}{\cmd{doi:10.4230/LIPIcs.TYPES.2025.2}} (\href{https://arxiv.org/abs/2403.14064}{\cmd{arXiv:2403.14064}}).
+
+\bibitem{conron}
+Lean~FRO, \emph{\code{con-leche} and \code{con-ron}: Formally Verified External Export Checkers for Lean~4} (bundled in \code{leanprover/lean4:v4.36.0}), \url{https://github.com/leanprover/con-ron}, 2026.
+
+\bibitem{sutherland2026hub}
+A.~V.~Sutherland, \emph{Lean verification of \code{lsernau/abc-lean} and \code{alpoge-anon-claude}}, MIT verification hubs, \url{https://math.mit.edu/~drew/abc-lean/} and \url{https://math.mit.edu/~drew/alpoge-anon-claude/}, December~2026.
+
+\bibitem{qedleaf2026}
+V.~Bajpai and M.~Rheinbach, \emph{QED\_LEAF: Formally Verified Admission Checking for Lean~4 Proofs}, \href{https://arxiv.org/abs/2612.17783}{\cmd{arXiv:2612.17783}}, December~2026.
+
+\bibitem{trustprofile2026}
+\emph{Lean Proof Trust Profile: Kernel Assurance Classes and Artifact Binding}, \href{https://arxiv.org/abs/2612.19369}{\cmd{arXiv:2612.19369}}, December~2026.
+
+\bibitem{schiller2026}
+E.~Schiller, \emph{Does a Trivially True Predicate Invalidate a Kernel-Checked Proof?}, \href{https://arxiv.org/abs/2611.37492}{\cmd{arXiv:2611.37492}}, November~2026.
+
+\bibitem{dedukti}
+A.~Assaf, G.~Burel, R.~Cauderlier, D.~Delahaye, G.~Dowek, C.~Dubois, F.~Gilbert, P.~Halmagrand, O.~Hermant, and R.~Saillard, \emph{Dedukti: a Logical Framework based on the $\lambda\Pi$-Calculus Modulo Theory}, 2016.
+
+\bibitem{fiatcrypto}
+A.~Erbsen, J.~Philipoom, J.~Gross, R.~Sloan, and A.~Chlipala, \emph{Simple High-Level Code for Cryptographic Arithmetic --- With Proofs, Without Compromises}, in IEEE Symposium on Security and Privacy (S\&P), 2019, pp.~1202--1219.
+
+\bibitem{spdx}
+Linux Foundation / ISO/IEC, \emph{SPDX Specification Version~3.0 (\cmd{ISO/IEC~5962:2026})}, \url{https://spdx.dev}, December~2026.
+
+\bibitem{cyclonedx}
+OWASP Foundation / Ecma International, \emph{CycloneDX Bill of Materials Standard v1.7 (\cmd{ECMA-424}, 2nd~ed.)}, \url{https://cyclonedx.org}, 2025.
+
+\bibitem{slsa}
+OpenSSF, \emph{Supply-chain Levels for Software Artifacts (SLSA) v1.2 (Build and Source Tracks)}, \url{https://slsa.dev}, November~2025.
+
+\bibitem{intoto}
+S.~Torres-Arias, H.~Afzali, T.~K.~Kuppusamy, R.~Curtmola, and J.~Cappos, \emph{in-toto: Providing farm-to-table guarantees for bits and bytes}, in 28th USENIX Security Symposium, 2019, pp.~1393--1410.
+
+\bibitem{repro}
+C.~Lamb and S.~Zacchiroli, \emph{Reproducible Builds: Increasing the Integrity of Software Supply Chains}, IEEE Software \textbf{39} (2022), no.~2, 62--70.
+
+\bibitem{swhid}
+Software Heritage / ISO/IEC, \emph{Software Hash Identifier (SWHID) Specification v1.2 (\cmd{ISO/IEC~18670:2025})}, \url{https://www.swhid.org}, April~2025.
+
+\bibitem{citationcff}
+S.~Druskat et~al., \emph{Citation File Format (\code{CITATION.cff}) v1.2.0}, Zenodo, 2021, \href{https://doi.org/10.5281/zenodo.5171937}{\cmd{doi:10.5281/zenodo.5171937}}.
+
+\bibitem{credit}
+NISO, \emph{ANSI/NISO Z39.104-2022: CRediT (Contributor Roles Taxonomy)}, 2022.
+
+\bibitem{fair4rs}
+M.~Barker et~al., \emph{Introducing the FAIR Principles for research software}, Scientific Data \textbf{9} (2022), 622, \href{https://doi.org/10.1038/s41597-022-01710-x}{\cmd{doi:10.1038/s41597-022-01710-x}}.
+
+\bibitem{rfc2119}
+S.~Bradner (RFC~2119, 1997) and B.~Leiba (RFC~8174, 2017), \emph{Key words for use in RFCs to Indicate Requirement Levels (BCP~14)}, IETF.
+
+\bibitem{aksoy2026corgk}
+K.~E.~Aksoy, \emph{Standalone Lean~4 Extraction, Architectural Map, and Line-Anchored Exposition of the $\mathrm{U}(3)$ Lifting, $\mathrm{GSp}_4$ $\mathrm{Sha}$-Tangent, Cyclotomic Inertia, and Polynomial Selmer Bounds (\code{CorGK}) from Alp\"oge's Original Archive}, Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.25281864}{\cmd{doi:10.5281/zenodo.25281864}}, December~2026.
+
+\bibitem{aksoy2026abc}
+K.~E.~Aksoy, \emph{Minimal-Cone Extractions of the Witt Vanishing Engine and Selected Further Diophantine Theorems (Morton--Silverman, Erd\H{o}s--Ulam, and B\"uchi) from the December~2026 \emph{abc} Lean~4 Releases}, Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.25487889}{\cmd{doi:10.5281/zenodo.25487889}}, December~2026.
+
 \end{thebibliography}
 
 \end{document}

@@ -1,23 +1,25 @@
-# PBOM v1.0 — 5-Line Drop-In GitHub Actions CI Template
-# Copy into any Lean 4 repo at `.github/workflows/pbom-verify.yml` (Apache-2.0)
-
-name: PBOM v1.0 Proof Supply-Chain Gate
+name: PBOM v1.1 Schema, Adversarial & Example Verification
 on: [push, pull_request]
-
 jobs:
-  pbom-verify:
+  verify-pbom-standard:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - name: Generate & Verify PBOM + Badge (Zero External Dependencies)
-        run: |
-          python3 pbom_gen.py . --ci-check --out pbom.json
-          python3 ci/pbom_badge.py pbom.json --out pbom_badge.svg
-      - uses: actions/upload-artifact@v4
         with:
-          name: pbom-certificate
-          path: |
-            pbom.json
-            pbom_badge.svg
+          python-version: "3.12"
+      - name: Run 14-test adversarial suite, validate examples & verify SHA-256
+        run: |
+          pip install --quiet jsonschema
+          python3 test_pbom_adversarial.py
+          python3 - << 'PY'
+          import json, pathlib, jsonschema
+          schema = json.loads(pathlib.Path("pbom_schema_v1_1.json").read_text())
+          ex = sorted(pathlib.Path("examples").glob("pbom_*.json"))
+          assert len(ex) >= 4
+          for p in ex:
+              doc = json.loads(p.read_text())
+              jsonschema.validate(doc, schema)
+              print("PASS:", p.name)
+          PY
+          sha256sum -c SHA256SUMS.txt
