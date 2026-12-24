@@ -16,7 +16,7 @@ A descriptive (non-normative on authorship credit), machine-verifiable **JSON Sc
 1. **Cross-OS Bit-Exact `tree_sha256` (Definition 3.1 ↔ `pbom_gen.py`):** Exact POSIX `/` + Unicode NFC path normalization + ascending UTF-8 byte sort + symlink exclusion + CRLF/CR → LF normalization + `path_utf8 || 0x00 || file_sha256_hex || 0x0A` framing (verified bit-identical on Linux/macOS/Windows encodings).
 2. **Hardened C-Speed Lexer & 12 Lean 4 Bypass Vectors:** Respects `"..."`, `'...'`, and Lean guillemets `«...»` (defeating string/guillemet comment-blindness evasions); adds `debug.skipKernelTC`, `@[csimp]`, `partial`, `unsafeCast`, `addDeclWithoutChecking`, and compiler-axiom gates (`Lean.ofReduceBool`, `Lean.trustCompiler`, `sorryAx`) at ~130,000 LOC/s under < 29 MiB RSS.
 3. **Interoperability & Closed-IP Privacy Profile:** Backwards-compatible `pbom_schema_v1_1.json` supporting `in_toto_predicate_type`, `swhid` (`ISO/IEC 18670:2025`), `checker_family` + `checker_binary_sha256`, and `--redact-private-ip` hash-only redaction.
-4. **14/14 Adversarial & Scaling Benchmark Suite + Bibliographic Fixes:** Corrects `nanoda_lib` authorship to **Chris Bailey (`ammkrn`)**, updates `Lean4Lean` (`TYPES 2025`, LIPIcs Vol. 384), `SPDX 3.0` (`ISO/IEC 5962:2026`), `CycloneDX 1.7` (`ECMA-424`), `SLSA v1.2` (`Source Track`), and `QED_LEAF`/`Schiller`/`Trust Profile` comparisons.
+4. **14/14 Adversarial & Scaling Benchmark Suite + Bibliographic Fixes:** Corrects `nanoda_lib` authorship to **Chris Bailey (`ammkrn`)**, updates `Lean4Lean` (`TYPES 2025`, LIPIcs Vol. 384, 2026), `SPDX 3.0` (`ISO/IEC 5962:2026`), `CycloneDX 1.7` (`ECMA-424`), `SLSA v1.2` (`Source Track`), and `QED_LEAF` (Bajpai & Rheinbach) / `Lean Proof Trust Profile` (Mahmud) / Schiller comparisons.
 
 ## Quick Start
 
@@ -37,4 +37,4 @@ python3 -c 'import json, pathlib, jsonschema; s=json.loads(pathlib.Path("pbom_sc
 ## Licensing & Tooling Note
 - **Specification Exposition (`pbom_standard_note.pdf`, `.tex`, `README.md`):** [`CC-BY-4.0`](./LICENSE).
 - **Schema, CLI, Tests & CI Tooling (`pbom_schema_v1*.json`, `pbom_gen.py`, `test_pbom_adversarial.py`, `ci/*`):** [`Apache-2.0`](./LICENSE-CODE-APACHE-2.0).
-- Deterministic Python scripts computed all digests, adversarial test outcomes, and runtime/RSS benchmarks; AI-assisted drafting was used under direct human supervision for prose editing and LaTeX formatting. The author assumes sole responsibility for this work.
+- Deterministic Python scripts computed all digests, adversarial test outcomes, and runtime/RSS benchmarks; Google Gemini (December 2026) was used under direct human supervision for prose editing and LaTeX formatting. The author assumes sole responsibility for this work.
