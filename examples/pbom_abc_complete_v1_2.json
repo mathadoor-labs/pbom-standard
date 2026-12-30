@@ -1,0 +1,362 @@
+{
+  "pbom_spec_version": "1.2.0",
+  "generated_utc": "2026-12-29T08:34:19Z",
+  "in_toto_predicate_type": "https://mathadoor-labs.github.io/schemas/pbom/v1.2",
+  "artifact": {
+    "name": "abc_complete_cone",
+    "version": "1.2.0-draft",
+    "description": "Formal proof package PBOM generated deterministically from cone_theorems_abc.",
+    "doi": null,
+    "repository_url": null,
+    "swhid": null,
+    "privacy_redacted": false,
+    "root_modules": [
+      "Theorems.Abc"
+    ],
+    "certified_declarations": [
+      "Theorems.abc",
+      "Theorems.abc_explicit",
+      "Theorems.abc_finite",
+      "Theorems.abc_int"
+    ],
+    "source_file_count": 597,
+    "nonempty_loc": 111757,
+    "max_dag_depth": 37,
+    "tree_sha256": "3bbe9addee3458b24eba477465259ebf4f39d6471ffe3173fa829d31acb9dbda",
+    "canonicalization": {
+      "digest_algorithm": "SHA-256",
+      "path_separator": "/",
+      "path_unicode_normalization": "NFC",
+      "sort_order": "utf8_bytes_asc",
+      "line_endings": "LF",
+      "hex_case": "lowercase",
+      "symlinks_excluded": true,
+      "record_format": "path_utf8 || 0x00 || file_sha256_hex || 0x0A"
+    }
+  },
+  "toolchain": {
+    "prover": "lean4",
+    "version": "leanprover/lean4:v4.36.0",
+    "compiler_flags": [
+      "autoImplicit=false"
+    ],
+    "os_arch": "linux-x86_64"
+  },
+  "licensing": {
+    "layers": [
+      {
+        "scope": "Upstream Lean proof files (src/**/*.lean)",
+        "spdx_id": "Apache-2.0",
+        "copyright_holders": [
+          "Anthropic, PBC; Alpöge et al.; Luke Sernau"
+        ],
+        "notice_file": "NOTICE",
+        "notes": "Upstream license terms and NOTICE preserved verbatim."
+      },
+      {
+        "scope": "PBOM manifest & verification wrappers (AuditCheck.lean, verify_all.sh, pbom.json)",
+        "spdx_id": "Apache-2.0",
+        "copyright_holders": [
+          "Kasım Emre Aksoy"
+        ],
+        "notice_file": null,
+        "notes": "Original extraction and verification tooling."
+      }
+    ]
+  },
+  "dependencies": [
+    {
+      "name": "mathlib",
+      "source_url": "https://github.com/leanprover-community/mathlib4",
+      "pinned_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "spdx_id": "Apache-2.0",
+      "inherited": false
+    },
+    {
+      "name": "plausible",
+      "source_url": "https://github.com/leanprover-community/plausible",
+      "pinned_rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "spdx_id": "Apache-2.0",
+      "inherited": true
+    },
+    {
+      "name": "LeanSearchClient",
+      "source_url": "https://github.com/leanprover-community/LeanSearchClient",
+      "pinned_rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "spdx_id": "Apache-2.0",
+      "inherited": true
+    },
+    {
+      "name": "importGraph",
+      "source_url": "https://github.com/leanprover-community/import-graph",
+      "pinned_rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "spdx_id": "Apache-2.0",
+      "inherited": true
+    },
+    {
+      "name": "proofwidgets",
+      "source_url": "https://github.com/leanprover-community/ProofWidgets4",
+      "pinned_rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+      "spdx_id": "Apache-2.0",
+      "inherited": true
+    },
+    {
+      "name": "aesop",
+      "source_url": "https://github.com/leanprover-community/aesop",
+      "pinned_rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "spdx_id": "Apache-2.0",
+      "inherited": true
+    },
+    {
+      "name": "Qq",
+      "source_url": "https://github.com/leanprover-community/quote4",
+      "pinned_rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "spdx_id": "Apache-2.0",
+      "inherited": true
+    },
+    {
+      "name": "batteries",
+      "source_url": "https://github.com/leanprover-community/batteries",
+      "pinned_rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "spdx_id": "Apache-2.0",
+      "inherited": true
+    },
+    {
+      "name": "Cli",
+      "source_url": "https://github.com/leanprover/lean4-cli",
+      "pinned_rev": "50810f72af7618bee62fe9800dc26e806c188703",
+      "spdx_id": "MIT",
+      "inherited": true
+    }
+  ],
+  "verification": {
+    "kernel_checkers": [
+      {
+        "checker_name": "lean4-kernel",
+        "checker_family": "lean4-cpp",
+        "checker_version": "leanprover/lean4:v4.36.0",
+        "checker_binary_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+        "status": "PASS",
+        "axioms_observed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "standard_axioms_only": true,
+        "elapsed_seconds": 395.42
+      }
+    ],
+    "static_anticheat": {
+      "sorry": 0,
+      "admit": 0,
+      "custom_axiom": 0,
+      "native_decide": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "extern": 0,
+      "debug_skip_kernel_tc": 0,
+      "csimp": 0,
+      "partial_def": 0,
+      "unsafe_cast": 0,
+      "add_decl_without_checking": 0,
+      "clean": true
+    },
+    "semantic_non_vacuity": {
+      "vacuous_prop_true": 0,
+      "vacuous_prop_false": 0,
+      "statement_audit_status": "CLEAN",
+      "scope_note": "Syntactic screening only; semantic faithfulness requires human or bridge-theorem statement review."
+    }
+  },
+  "contributors": {
+    "human_contributors": [
+      {
+        "name": "Kasım Emre Aksoy",
+        "orcid": "0009-0009-9200-5274",
+        "affiliation": "Independent Researcher, Istanbul, Türkiye",
+        "credit_roles": [
+          "Data curation",
+          "Software",
+          "Validation",
+          "Writing - original draft"
+        ]
+      }
+    ],
+    "automated_tools": [
+      {
+        "tool_name": "pbom_gen_v1_2.py",
+        "version_or_model": "1.2.0",
+        "role": "Deterministic cross-OS DAG hashing, SPDX layer inspection, static anti-cheat/vacuity screening, and optional three-layer lineage validation",
+        "deterministic": true
+      }
+    ]
+  },
+  "upstream_mathematical_lineage": {
+    "attribution_model": "three-layer-academic",
+    "no_priority_claim_statement": "Layer 3 claims zero mathematical priority for any theorem, proof architecture, or formal Lean proof in Layers 1-2; its contribution is strictly limited to minimal-cone extraction, six-run three-family multi-checker attestation, statement-faithfulness auditing, and line-anchored exposition.",
+    "citation_provenance_warning": "Inline citations in upstream Lean comments were left unchecked by humans per lsernau/abc-lean/ATTRIBUTION.md; every Layer 1 bibliographic entry below was independently verified against primary registries (Crossref, DataCite, arXiv, and official publisher records).",
+    "layer1_original_mathematics": [
+      {
+        "title": "Open problems",
+        "authors": [
+          "David W. Masser"
+        ],
+        "year": 1985,
+        "doi": null,
+        "arxiv_id": null,
+        "publication_venue": "Proceedings of the Symposium on Analytic Number Theory (W. W. L. Chen, ed.), Imperial College, London",
+        "citation_verified_via": "Publisher record",
+        "role_in_proof": "Original formulation of the integer abc conjecture"
+      },
+      {
+        "title": "Nouvelles approches du 'théorème' de Fermat",
+        "authors": [
+          "Joseph Oesterlé"
+        ],
+        "year": 1988,
+        "doi": null,
+        "arxiv_id": null,
+        "publication_venue": "Séminaire Bourbaki, Exp. No. 694, Astérisque 161-162, pp. 165-186",
+        "citation_verified_via": "Numdam / Publisher record",
+        "role_in_proof": "Independent formulation of the abc conjecture and modular-curve motivation"
+      },
+      {
+        "title": "Polynomial identities and Hauptmoduln",
+        "authors": [
+          "W. Wilson Stothers"
+        ],
+        "year": 1981,
+        "doi": "10.1093/qmath/32.3.349",
+        "arxiv_id": null,
+        "publication_venue": "Quarterly Journal of Mathematics 32(3), pp. 349-370",
+        "citation_verified_via": "Crossref",
+        "role_in_proof": "Function-field polynomial abc analogue (Mason-Stothers)"
+      },
+      {
+        "title": "Diophantine Equations over Function Fields",
+        "authors": [
+          "Richard C. Mason"
+        ],
+        "year": 1984,
+        "doi": "10.1017/CBO9780511752490",
+        "arxiv_id": null,
+        "publication_venue": "LMS Lecture Note Series, vol. 96, Cambridge University Press",
+        "citation_verified_via": "Crossref",
+        "role_in_proof": "Wronskian / derivation proof of polynomial abc"
+      },
+      {
+        "title": "Zyklische Körper und Algebren der Charakteristik p vom Grad p^n",
+        "authors": [
+          "Ernst Witt"
+        ],
+        "year": 1937,
+        "doi": "10.1515/crll.1937.176.126",
+        "arxiv_id": null,
+        "publication_venue": "Journal für die reine und angewandte Mathematik 176, pp. 126-140",
+        "citation_verified_via": "Crossref",
+        "role_in_proof": "Witt vectors underlying Pillar 7 Witt vanishing"
+      },
+      {
+        "title": "Diophantine Approximations and Value Distribution Theory",
+        "authors": [
+          "Paul Vojta"
+        ],
+        "year": 1987,
+        "doi": "10.1007/BFb0072989",
+        "arxiv_id": null,
+        "publication_venue": "Lecture Notes in Mathematics, vol. 1239, Springer",
+        "citation_verified_via": "Crossref",
+        "role_in_proof": "Vojta Diophantine framework subsuming abc"
+      },
+      {
+        "title": "The asymptotic spectrum of tensors",
+        "authors": [
+          "Volker Strassen"
+        ],
+        "year": 1988,
+        "doi": "10.1515/crll.1988.384.102",
+        "arxiv_id": null,
+        "publication_venue": "Journal für die reine und angewandte Mathematik 384, pp. 102-152",
+        "citation_verified_via": "Crossref",
+        "role_in_proof": "Asymptotic spectrum of tensors powering Pillar 1-2 tensor Liouville inequalities"
+      },
+      {
+        "title": "Asymptotic spectra: Theory, applications and extensions",
+        "authors": [
+          "Avi Wigderson",
+          "Jeroen Zuiddam"
+        ],
+        "year": 2026,
+        "doi": "10.1090/bull/1880",
+        "arxiv_id": null,
+        "publication_venue": "Bulletin of the American Mathematical Society 63(2), pp. 199-331",
+        "citation_verified_via": "Crossref",
+        "role_in_proof": "Modern unified theory of asymptotic spectra"
+      }
+    ],
+    "layer2_formalization_and_audits": [
+      {
+        "role": "proof_discovery_and_formalization",
+        "authors": [
+          "Levent Alpöge et al."
+        ],
+        "automated_assistants": [
+          "Claude (Anthropic)"
+        ],
+        "repository_url": null,
+        "pinned_commit": null,
+        "doi": null,
+        "arxiv_id": null,
+        "publication_venue": "Original December 2026 14.58M-line 15-project Lean 4.34.1 archive",
+        "spdx_id": "Apache-2.0",
+        "notes": "Original mathematical proof architecture and full Lean 4 formalization of abc, Vojta, and RH."
+      },
+      {
+        "role": "formal_rewrite",
+        "authors": [
+          "Luke Sernau"
+        ],
+        "automated_assistants": [
+          "Claude (Anthropic)"
+        ],
+        "repository_url": "https://github.com/lsernau/abc-lean",
+        "pinned_commit": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+        "doi": null,
+        "arxiv_id": null,
+        "publication_venue": "Compact Apache-2.0 Lean 4.36.0 rewrite (2,511 files, 483,393 non-empty LOC)",
+        "spdx_id": "Apache-2.0",
+        "notes": "Reorganized into src/New/, src/Lib/, src/Definitions/, and src/Theorems/."
+      },
+      {
+        "role": "independent_audit",
+        "authors": [
+          "Andrew V. Sutherland"
+        ],
+        "automated_assistants": [],
+        "repository_url": null,
+        "pinned_commit": null,
+        "doi": null,
+        "arxiv_id": null,
+        "publication_venue": "MIT air-gapped eight-checker verification portal & Further Theorems bridge audit",
+        "spdx_id": null,
+        "notes": "Independent multi-checker verification and bridge-theorem audit of the upstream release."
+      }
+    ],
+    "layer3_extraction_and_verification_scope": {
+      "scope_summary": "Exact minimal transitive import cone extraction of Theorems.Abc (597 files, 111,757 non-empty LOC, depth 37) with zero upstream mutation, six-run three-family multi-checker attestation, statement-faithfulness audit, and PBOM v1.2 draft sealing.",
+      "extraction_method": "Deterministic static transitive import closure from Theorems.Abc with read-only upstream git verification",
+      "checker_families_count": 3,
+      "statement_audit_method": "Automated Mathlib-only target signature audit (zero custom src/Definitions symbols in Theorems.abc, abc_explicit, abc_finite, abc_int)",
+      "upstream_bytes_mutated": 0
+    }
+  },
+  "conflict_of_interest_disclosure": {
+    "has_conflict_of_interest": false,
+    "statement": "The Layer 3 verification and PBOM author declares no financial, commercial, or institutional conflict of interest with the Layer 1 authors, Layer 2 formalization teams, or AI model vendors.",
+    "funding_sources": [
+      "Self-funded independent research"
+    ],
+    "commercial_affiliations": [],
+    "ai_vendor_affiliations": []
+  }
+}

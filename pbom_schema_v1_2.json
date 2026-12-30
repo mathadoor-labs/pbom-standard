@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mathadoor-labs.github.io/schemas/pbom-v1.2.0.schema.json",
+  "title": "Proof Bill of Materials (PBOM) v1.2.0-draft",
+  "description": "A descriptive (non-normative on authorship credit), machine-verifiable provenance, layered SPDX licensing, dependency-cone, multi-checker kernel-attestation, and optional three-layer academic attribution manifest for formal mathematical artifacts. 100% backwards-compatible with PBOM v1.0.0 and v1.1.0; adds optional `upstream_mathematical_lineage` (strictly separating Layer 1 original mathematics / DOIs / arXiv IDs / publication venues, Layer 2 Lean formalizers and independent audits, and Layer 3 extraction/verification tooling scope) plus optional `conflict_of_interest_disclosure` metadata.",
+  "type": "object",
+  "required": [
+    "pbom_spec_version",
+    "generated_utc",
+    "artifact",
+    "toolchain",
+    "licensing",
+    "dependencies",
+    "verification",
+    "contributors"
+  ],
+  "properties": {
+    "pbom_spec_version": {
+      "type": "string",
+      "enum": ["1.0.0", "1.1.0", "1.2.0"]
+    },
+    "generated_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "in_toto_predicate_type": {
+      "type": ["string", "null"],
+      "description": "Optional in-toto Attestation Framework v1 predicateType URI for DSSE/Sigstore wrapping."
+    },
+    "artifact": {
+      "type": "object",
+      "required": ["name", "version", "root_modules", "source_file_count", "nonempty_loc", "tree_sha256"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "description": { "type": "string" },
+        "doi": { "type": ["string", "null"] },
+        "repository_url": { "type": ["string", "null"] },
+        "swhid": {
+          "type": ["string", "null"],
+          "pattern": "^swh:1:(cnt|dir|rel|rev|snp):[0-9a-f]{40}(;.*)?$",
+          "description": "Optional Software Heritage Identifier per ISO/IEC 18670:2025."
+        },
+        "privacy_redacted": {
+          "type": "boolean",
+          "description": "When true, proprietary filenames/declarations are redacted to SHA-256 commitments to avoid leaking trade-secret architecture."
+        },
+        "root_modules": { "type": "array", "items": { "type": "string" } },
+        "certified_declarations": { "type": "array", "items": { "type": "string" } },
+        "source_file_count": { "type": "integer", "minimum": 0 },
+        "nonempty_loc": { "type": "integer", "minimum": 0 },
+        "max_dag_depth": { "type": "integer", "minimum": 0 },
+        "tree_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "canonicalization": {
+          "type": "object",
+          "properties": {
+            "digest_algorithm": { "type": "string", "const": "SHA-256" },
+            "path_separator": { "type": "string", "const": "/" },
+            "path_unicode_normalization": { "type": "string", "const": "NFC" },
+            "sort_order": { "type": "string", "const": "utf8_bytes_asc" },
+            "line_endings": { "type": "string", "enum": ["LF", "raw"] },
+            "hex_case": { "type": "string", "const": "lowercase" },
+            "symlinks_excluded": { "type": "boolean" },
+            "record_format": { "type": "string" }
+          }
+        }
+      }
+    },
+    "toolchain": {
+      "type": "object",
+      "required": ["prover", "version"],
+      "properties": {
+        "prover": { "type": "string", "enum": ["lean4", "coq", "rocq", "isabelle", "agda", "hol-light", "metamath"] },
+        "version": { "type": "string" },
+        "compiler_flags": { "type": "array", "items": { "type": "string" } },
+        "os_arch": { "type": "string" }
+      }
+    },
+    "licensing": {
+      "type": "object",
+      "description": "Explicit layer-separated licensing using SPDX 3.0 (ISO/IEC 5962:2026) identifiers; unlicensed upstream files MUST declare NOASSERTION rather than silently inheriting a downstream license.",
+      "required": ["layers"],
+      "properties": {
+        "layers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["scope", "spdx_id", "copyright_holders"],
+            "properties": {
+              "scope": { "type": "string" },
+              "spdx_id": { "type": "string" },
+              "copyright_holders": { "type": "array", "items": { "type": "string" } },
+              "notice_file": { "type": ["string", "null"] },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "source_url", "pinned_rev", "spdx_id"],
+        "properties": {
+          "name": { "type": "string" },
+          "source_url": { "type": "string" },
+          "pinned_rev": { "type": "string" },
+          "spdx_id": { "type": "string" },
+          "inherited": { "type": "boolean" }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["kernel_checkers", "static_anticheat", "semantic_non_vacuity"],
+      "properties": {
+        "kernel_checkers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["checker_name", "checker_version", "status", "axioms_observed"],
+            "properties": {
+              "checker_name": { "type": "string" },
+              "checker_family": { "type": ["string", "null"] },
+              "checker_version": { "type": "string" },
+              "checker_binary_sha256": { "type": ["string", "null"] },
+              "status": { "type": "string", "enum": ["PASS", "FAIL", "NOT_RUN"] },
+              "axioms_observed": { "type": "array", "items": { "type": "string" } },
+              "standard_axioms_only": { "type": "boolean" },
+              "elapsed_seconds": { "type": ["number", "null"] }
+            }
+          }
+        },
+        "static_anticheat": {
+          "type": "object",
+          "required": ["sorry", "admit", "custom_axiom", "native_decide", "unsafe", "clean"],
+          "properties": {
+            "sorry": { "type": "integer", "minimum": 0 },
+            "admit": { "type": "integer", "minimum": 0 },
+            "custom_axiom": { "type": "integer", "minimum": 0 },
+            "native_decide": { "type": "integer", "minimum": 0 },
+            "unsafe": { "type": "integer", "minimum": 0 },
+            "implemented_by": { "type": "integer", "minimum": 0 },
+            "extern": { "type": "integer", "minimum": 0 },
+            "debug_skip_kernel_tc": { "type": "integer", "minimum": 0 },
+            "csimp": { "type": "integer", "minimum": 0 },
+            "partial_def": { "type": "integer", "minimum": 0 },
+            "unsafe_cast": { "type": "integer", "minimum": 0 },
+            "add_decl_without_checking": { "type": "integer", "minimum": 0 },
+            "clean": { "type": "boolean" }
+          }
+        },
+        "semantic_non_vacuity": {
+          "type": "object",
+          "required": ["vacuous_prop_true", "vacuous_prop_false", "statement_audit_status"],
+          "properties": {
+            "vacuous_prop_true": { "type": "integer", "minimum": 0 },
+            "vacuous_prop_false": { "type": "integer", "minimum": 0 },
+            "statement_audit_status": { "type": "string", "enum": ["CLEAN", "REQUIRES_MANUAL_REVIEW", "FLAGGED"] },
+            "scope_note": { "type": "string" }
+          }
+        }
+      }
+    },
+    "contributors": {
+      "type": "object",
+      "description": "Descriptive CRediT (ANSI/NISO Z39.104-2022) and CITATION.cff-aligned human and automated-tool disclosures (never assigns subjective authorship weights).",
+      "required": ["human_contributors", "automated_tools"],
+      "properties": {
+        "human_contributors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "credit_roles"],
+            "properties": {
+              "name": { "type": "string" },
+              "orcid": { "type": ["string", "null"] },
+              "affiliation": { "type": ["string", "null"] },
+              "credit_roles": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "automated_tools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["tool_name", "role", "deterministic"],
+            "properties": {
+              "tool_name": { "type": "string" },
+              "version_or_model": { "type": ["string", "null"] },
+              "role": { "type": "string" },
+              "deterministic": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "upstream_mathematical_lineage": {
+      "type": ["object", "null"],
+      "description": "Optional PBOM v1.2 structured three-layer academic attribution metadata strictly separating Layer 1 (original mathematical theorems, authors, DOIs, arXiv IDs, publication venues), Layer 2 (upstream proof discovery, Lean formalizers, rewrites, and independent checker audits), and Layer 3 (scoped downstream extraction, verification, and expository tooling).",
+      "required": [
+        "attribution_model",
+        "layer1_original_mathematics",
+        "layer2_formalization_and_audits"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "attribution_model": {
+          "type": "string",
+          "enum": ["three-layer-academic", "two-layer-formal", "custom"]
+        },
+        "no_priority_claim_statement": {
+          "type": ["string", "null"],
+          "description": "Explicit non-appropriation boundary clarifying that Layer 3 extraction/verification claims zero mathematical priority over Layers 1 and 2."
+        },
+        "citation_provenance_warning": {
+          "type": ["string", "null"],
+          "description": "Optional provenance note documenting whether inline comments in upstream formal proofs were verified against primary bibliographic registries (Crossref, DataCite, arXiv, publisher records)."
+        },
+        "layer1_original_mathematics": {
+          "type": "array",
+          "description": "Foundational mathematical works, conjectures, and classical theorems cited by the formal proof.",
+          "items": {
+            "type": "object",
+            "required": ["title", "authors", "year"],
+            "additionalProperties": false,
+            "properties": {
+              "title": { "type": "string", "minLength": 1 },
+              "authors": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "year": { "type": "integer", "minimum": 1600, "maximum": 2100 },
+              "doi": {
+                "type": ["string", "null"],
+                "pattern": "^10\\.\\d{4,9}/[-._;()/:A-Za-z0-9]+$"
+              },
+              "arxiv_id": {
+                "type": ["string", "null"],
+                "pattern": "^(\\d{4}\\.\\d{4,5}(v\\d+)?|[a-z-]+(\\.[A-Z]{2})?/\\d{7}(v\\d+)?)$"
+              },
+              "publication_venue": { "type": ["string", "null"] },
+              "citation_verified_via": { "type": ["string", "null"] },
+              "role_in_proof": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "layer2_formalization_and_audits": {
+          "type": "array",
+          "description": "Upstream formal proof discovery, Lean formalization authors, compact rewrites, and independent verification portals.",
+          "items": {
+            "type": "object",
+            "required": ["role", "authors"],
+            "additionalProperties": false,
+            "properties": {
+              "role": {
+                "type": "string",
+                "enum": [
+                  "proof_discovery_and_formalization",
+                  "formal_rewrite",
+                  "independent_audit",
+                  "library_foundation",
+                  "other"
+                ]
+              },
+              "authors": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "automated_assistants": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "repository_url": { "type": ["string", "null"] },
+              "pinned_commit": {
+                "type": ["string", "null"],
+                "pattern": "^[0-9a-f]{7,40}$"
+              },
+              "doi": {
+                "type": ["string", "null"],
+                "pattern": "^10\\.\\d{4,9}/[-._;()/:A-Za-z0-9]+$"
+              },
+              "arxiv_id": {
+                "type": ["string", "null"],
+                "pattern": "^(\\d{4}\\.\\d{4,5}(v\\d+)?|[a-z-]+(\\.[A-Z]{2})?/\\d{7}(v\\d+)?)$"
+              },
+              "publication_venue": { "type": ["string", "null"] },
+              "spdx_id": { "type": ["string", "null"] },
+              "notes": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "layer3_extraction_and_verification_scope": {
+          "type": ["object", "null"],
+          "description": "Scoped engineering, cone-extraction, multi-checker verification, and expository boundary for this artifact.",
+          "required": ["scope_summary"],
+          "additionalProperties": false,
+          "properties": {
+            "scope_summary": { "type": "string", "minLength": 1 },
+            "extraction_method": { "type": ["string", "null"] },
+            "checker_families_count": { "type": ["integer", "null"], "minimum": 1 },
+            "statement_audit_method": { "type": ["string", "null"] },
+            "upstream_bytes_mutated": { "type": ["integer", "null"], "minimum": 0 }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "properties": { "attribution_model": { "const": "three-layer-academic" } },
+            "required": ["attribution_model"]
+          },
+          "then": {
+            "required": ["layer3_extraction_and_verification_scope"],
+            "properties": {
+              "layer1_original_mathematics": { "minItems": 1 },
+              "layer2_formalization_and_audits": { "minItems": 1 },
+              "layer3_extraction_and_verification_scope": { "type": "object" }
+            }
+          }
+        }
+      ]
+    },
+    "conflict_of_interest_disclosure": {
+      "type": ["object", "null"],
+      "description": "Optional PBOM v1.2 academic conflict-of-interest, funding, and commercial/AI-vendor affiliation disclosure.",
+      "required": ["has_conflict_of_interest", "statement"],
+      "additionalProperties": false,
+      "properties": {
+        "has_conflict_of_interest": { "type": "boolean" },
+        "statement": { "type": "string", "minLength": 1 },
+        "funding_sources": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "commercial_affiliations": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "ai_vendor_affiliations": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

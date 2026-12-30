@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use the PBOM schema, CLI generator, or adversarial test suite, please cite the Zenodo Concept DOI (which always resolves to the latest version)."
+title: "Proof Bill of Materials (PBOM v1.2): A Machine-Verifiable Provenance, Licensing, Lineage, and Multi-Checker Attestation Profile for Formal Mathematical Artifacts"
+type: software
+version: "1.2.0"
+date-released: "2026-12-30"
+doi: "10.5281/zenodo.25561538"
+url: "https://doi.org/10.5281/zenodo.25561538"
+repository-code: "https://github.com/mathadoor-labs/pbom-standard"
+license: Apache-2.0
+authors:
+  - family-names: "Aksoy"
+    given-names: "Kasım Emre"
+    affiliation: "Independent Researcher, Istanbul, Türkiye"
+    orcid: "https://orcid.org/0009-0009-9200-5274"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25561538"
+    description: "Zenodo Concept DOI (always resolves to the latest PBOM specification release)"
+keywords:
+  - "formal verification"
+  - "Lean 4"
+  - "Proof Bill of Materials"
+  - "PBOM"
+  - "SPDX 3.0"
+  - "in-toto"
+  - "SWHID"
+  - "provenance"
+  - "upstream mathematical lineage"
+  - "reproducible mathematics"

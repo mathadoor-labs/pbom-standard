@@ -1,0 +1,141 @@
+{
+  "upstream_mathematical_lineage": {
+    "attribution_model": "three-layer-academic",
+    "no_priority_claim_statement": "Layer 3 claims zero mathematical priority for any theorem, proof architecture, or formal Lean proof in Layers 1-2; its contribution is strictly limited to minimal-cone extraction, six-run three-family multi-checker attestation, statement-faithfulness auditing, and line-anchored exposition.",
+    "citation_provenance_warning": "Inline citations in upstream Lean comments were left unchecked by humans per lsernau/abc-lean/ATTRIBUTION.md; every Layer 1 bibliographic entry below was independently verified against primary registries (Crossref, DataCite, arXiv, and official publisher records).",
+    "layer1_original_mathematics": [
+      {
+        "title": "Open problems",
+        "authors": ["David W. Masser"],
+        "year": 1985,
+        "doi": null,
+        "arxiv_id": null,
+        "publication_venue": "Proceedings of the Symposium on Analytic Number Theory (W. W. L. Chen, ed.), Imperial College, London",
+        "citation_verified_via": "Publisher record",
+        "role_in_proof": "Original formulation of the integer abc conjecture"
+      },
+      {
+        "title": "Nouvelles approches du 'théorème' de Fermat",
+        "authors": ["Joseph Oesterlé"],
+        "year": 1988,
+        "doi": null,
+        "arxiv_id": null,
+        "publication_venue": "Séminaire Bourbaki, Exp. No. 694, Astérisque 161-162, pp. 165-186",
+        "citation_verified_via": "Numdam / Publisher record",
+        "role_in_proof": "Independent formulation of the abc conjecture and modular-curve motivation"
+      },
+      {
+        "title": "Polynomial identities and Hauptmoduln",
+        "authors": ["W. Wilson Stothers"],
+        "year": 1981,
+        "doi": "10.1093/qmath/32.3.349",
+        "arxiv_id": null,
+        "publication_venue": "Quarterly Journal of Mathematics 32(3), pp. 349-370",
+        "citation_verified_via": "Crossref",
+        "role_in_proof": "Function-field polynomial abc analogue (Mason-Stothers)"
+      },
+      {
+        "title": "Diophantine Equations over Function Fields",
+        "authors": ["Richard C. Mason"],
+        "year": 1984,
+        "doi": "10.1017/CBO9780511752490",
+        "arxiv_id": null,
+        "publication_venue": "LMS Lecture Note Series, vol. 96, Cambridge University Press",
+        "citation_verified_via": "Crossref",
+        "role_in_proof": "Wronskian / derivation proof of polynomial abc"
+      },
+      {
+        "title": "Zyklische Körper und Algebren der Charakteristik p vom Grad p^n",
+        "authors": ["Ernst Witt"],
+        "year": 1937,
+        "doi": "10.1515/crll.1937.176.126",
+        "arxiv_id": null,
+        "publication_venue": "Journal für die reine und angewandte Mathematik 176, pp. 126-140",
+        "citation_verified_via": "Crossref",
+        "role_in_proof": "Witt vectors underlying Pillar 7 Witt vanishing"
+      },
+      {
+        "title": "Diophantine Approximations and Value Distribution Theory",
+        "authors": ["Paul Vojta"],
+        "year": 1987,
+        "doi": "10.1007/BFb0072989",
+        "arxiv_id": null,
+        "publication_venue": "Lecture Notes in Mathematics, vol. 1239, Springer",
+        "citation_verified_via": "Crossref",
+        "role_in_proof": "Vojta Diophantine framework subsuming abc"
+      },
+      {
+        "title": "The asymptotic spectrum of tensors",
+        "authors": ["Volker Strassen"],
+        "year": 1988,
+        "doi": "10.1515/crll.1988.384.102",
+        "arxiv_id": null,
+        "publication_venue": "Journal für die reine und angewandte Mathematik 384, pp. 102-152",
+        "citation_verified_via": "Crossref",
+        "role_in_proof": "Asymptotic spectrum of tensors powering Pillar 1-2 tensor Liouville inequalities"
+      },
+      {
+        "title": "Asymptotic spectra: Theory, applications and extensions",
+        "authors": ["Avi Wigderson", "Jeroen Zuiddam"],
+        "year": 2026,
+        "doi": "10.1090/bull/1880",
+        "arxiv_id": null,
+        "publication_venue": "Bulletin of the American Mathematical Society 63(2), pp. 199-331",
+        "citation_verified_via": "Crossref",
+        "role_in_proof": "Modern unified theory of asymptotic spectra"
+      }
+    ],
+    "layer2_formalization_and_audits": [
+      {
+        "role": "proof_discovery_and_formalization",
+        "authors": ["Levent Alpöge et al."],
+        "automated_assistants": ["Claude (Anthropic)"],
+        "repository_url": null,
+        "pinned_commit": null,
+        "doi": null,
+        "arxiv_id": null,
+        "publication_venue": "Original December 2026 14.58M-line 15-project Lean 4.34.1 archive",
+        "spdx_id": "Apache-2.0",
+        "notes": "Original mathematical proof architecture and full Lean 4 formalization of abc, Vojta, and RH."
+      },
+      {
+        "role": "formal_rewrite",
+        "authors": ["Luke Sernau"],
+        "automated_assistants": ["Claude (Anthropic)"],
+        "repository_url": "https://github.com/lsernau/abc-lean",
+        "pinned_commit": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+        "doi": null,
+        "arxiv_id": null,
+        "publication_venue": "Compact Apache-2.0 Lean 4.36.0 rewrite (2,511 files, 483,393 non-empty LOC)",
+        "spdx_id": "Apache-2.0",
+        "notes": "Reorganized into src/New/, src/Lib/, src/Definitions/, and src/Theorems/."
+      },
+      {
+        "role": "independent_audit",
+        "authors": ["Andrew V. Sutherland"],
+        "automated_assistants": [],
+        "repository_url": null,
+        "pinned_commit": null,
+        "doi": null,
+        "arxiv_id": null,
+        "publication_venue": "MIT air-gapped eight-checker verification portal & Further Theorems bridge audit",
+        "spdx_id": null,
+        "notes": "Independent multi-checker verification and bridge-theorem audit of the upstream release."
+      }
+    ],
+    "layer3_extraction_and_verification_scope": {
+      "scope_summary": "Exact minimal transitive import cone extraction of Theorems.Abc (597 files, 111,757 non-empty LOC, depth 37) with zero upstream mutation, six-run three-family multi-checker attestation, statement-faithfulness audit, and PBOM v1.2 draft sealing.",
+      "extraction_method": "Deterministic static transitive import closure from Theorems.Abc with read-only upstream git verification",
+      "checker_families_count": 3,
+      "statement_audit_method": "Automated Mathlib-only target signature audit (zero custom src/Definitions symbols in Theorems.abc, abc_explicit, abc_finite, abc_int)",
+      "upstream_bytes_mutated": 0
+    }
+  },
+  "conflict_of_interest_disclosure": {
+    "has_conflict_of_interest": false,
+    "statement": "The Layer 3 verification and PBOM author declares no financial, commercial, or institutional conflict of interest with the Layer 1 authors, Layer 2 formalization teams, or AI model vendors.",
+    "funding_sources": ["Self-funded independent research"],
+    "commercial_affiliations": [],
+    "ai_vendor_affiliations": []
+  }
+}
